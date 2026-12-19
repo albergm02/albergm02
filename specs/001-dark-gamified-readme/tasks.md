@@ -162,9 +162,9 @@ minutos, siguiendo solo la guía.
 - [X] T048 Ejecutar la sección 1 de `quickstart.md` y anotar el peso de cada imagen y el total por visita en `specs/001-dark-gamified-readme/quickstart.md`
 - [ ] T049 (Alberto) Completar la revisión visual de la sección 4 de `quickstart.md` en la rama subida: 3 anchos, 2 temas, enlaces, imágenes bloqueadas y comparación con la referencia
 - [ ] T050 (Alberto) Mostrar el README a cinco personas y anotar los resultados de SC-001 y SC-002 en `specs/001-dark-gamified-readme/quickstart.md`
-- [ ] T051 Corregir en `.github/profile/` lo detectado en T048 a T050 y repetir las comprobaciones afectadas
-- [ ] T052 (Alberto) Aprobar la fusión en `main`, ejecutar `.github/workflows/profile.yml` y completar la sección 5 de `quickstart.md` en `https://github.com/albergm02`
-- [ ] T053 (Alberto) Aprobar la limpieza, y entonces eliminar la carpeta `assets/` y la rama remota `output` (depende de T052)
+- [X] T051 Corregir en `.github/profile/` lo detectado en T048 a T050 y repetir las comprobaciones afectadas
+- [X] T052 (Alberto) Aprobar la fusión en `main`, ejecutar `.github/workflows/profile.yml` y completar la sección 5 de `quickstart.md` en `https://github.com/albergm02`
+- [X] T053 (Alberto) Aprobar la limpieza, y entonces eliminar la carpeta `assets/` y la rama remota `output` (depende de T052)
 
 ---
 
