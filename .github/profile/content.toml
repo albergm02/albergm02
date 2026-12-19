@@ -1,0 +1,121 @@
+# Contenido del perfil. Edita los textos aquí y ejecuta:  python .github/profile/build.py
+
+[perfil]
+usuario = "albergm02"
+nombre = "Alberto García"
+saludo = "¡HOLA, SOY"                      # el generador añade los ✨ a ambos lados
+nombre_banner = "ALBERTO GARCÍA!"
+subtitulo = "Junior Backend Developer • Python • MongoDB • Node.js • FastAPI"
+rol = "Junior Backend Developer"
+empresa = "Insurea Technologies"
+ciudad = "Salamanca, España"
+web = "https://albertogm.dev/"
+pildora = [
+  { texto = "Salamanca, España", emoji = "📍" },
+  { texto = "Backend Explorer", emoji = "🚀" },
+  { texto = "Universidad de Salamanca", emoji = "🎓" },
+]
+
+[[tarjetas]]
+titulo = "Formación"
+emoji = "🎓"
+descripcion = "Graduado en Ingeniería Informática por la Universidad de Salamanca."
+icono = "icono-formacion"
+
+[[tarjetas]]
+titulo = "Experiencia"
+emoji = "💼"
+descripcion = "Junior Backend Developer en Insurea Technologies (Python, Node.js)."
+icono = "icono-experiencia"
+
+[[tarjetas]]
+titulo = "Backend & APIs"
+emoji = "⚡"
+descripcion = "Desarrollo de APIs rápidas, microservicios y arquitectura de datos."
+icono = "icono-backend"
+
+[[tarjetas]]
+titulo = "Comunidad"
+emoji = "🤝"
+descripcion = "Interés por el código abierto, las metodologías ágiles y los nuevos retos."
+icono = "icono-comunidad"
+
+[[contacto]]
+nombre = "Correo"
+url = "mailto:alberto.g.m.0214@gmail.com"
+logo = "emoji-envelope.svg"
+
+[[contacto]]
+nombre = "LinkedIn"
+url = "https://www.linkedin.com/in/alberto-garc%C3%ADa-mart%C3%ADn-916871341/"
+logo = "linkedin.svg"
+
+[[contacto]]
+nombre = "Instagram"
+url = "https://www.instagram.com/beeto.gm"
+logo = "instagram.svg"
+
+[[contacto]]
+nombre = "Web"
+url = "https://albertogm.dev/"
+logo = "emoji-globe.svg"
+
+[[grupos]]
+titulo = "Backend"
+tecnologias = [
+  { nombre = "Python (FastAPI, Flask)", logo = "python.svg" },
+  { nombre = "Node.js", logo = "nodejs.svg" },
+  { nombre = "JavaScript", logo = "javascript.svg" },
+  { nombre = "TypeScript", logo = "typescript.svg" },
+  { nombre = "C#", logo = "csharp.svg" },
+  { nombre = "C++", logo = "cplusplus.svg" },
+  { nombre = "Linux", logo = "linux.svg" },
+]
+
+[[grupos]]
+titulo = "Bases de datos"
+tecnologias = [
+  { nombre = "MongoDB", logo = "mongodb.svg" },
+  { nombre = "PostgreSQL", logo = "postgresql.svg" },
+  { nombre = "Redis", logo = "redis.svg" },
+]
+
+[[grupos]]
+titulo = "Herramientas"
+tecnologias = [
+  { nombre = "Docker", logo = "docker.svg" },
+  { nombre = "Git", logo = "git.svg" },
+  { nombre = "GitHub", logo = "github.svg" },
+  { nombre = "Postman", logo = "postman.svg" },
+  { nombre = "VS Code", logo = "vscode.svg" },
+  { nombre = "Jira", logo = "jira.svg" },
+]
+
+[[grupos]]
+titulo = "Metodología"
+tecnologias = [
+  { nombre = "Scrum", logo = "scrum.svg" },
+  { nombre = "Kanban", logo = "kanban.svg" },
+  { nombre = "Agile", logo = "agile.svg" },
+]
+
+# Descripciones fieles a cada repositorio (README y descripción en GitHub).
+[[proyectos]]
+nombre = "Formula1_Fantasy"
+descripcion = "Juego fantasy de Fórmula 1 con ligas privadas y datos reales. Trabajo de Fin de Grado."
+url = "https://github.com/albergm02/Formula1_Fantasy"
+
+[[proyectos]]
+nombre = "FastAPI-build-production-grade"
+descripcion = "Repositorio de aprendizaje de FastAPI con proyectos de IA generativa y de agentes."
+url = "https://github.com/albergm02/FastAPI-build-production-grade"
+
+[[proyectos]]
+nombre = "SQLPlus-MongoDB"
+descripcion = "El mismo modelo de datos en Oracle y MongoDB, para comparar SQL y NoSQL."
+url = "https://github.com/albergm02/SQLPlus-MongoDB"
+
+[[proyectos]]
+nombre = "ThePerchRoute"
+descripcion = "Problemas clásicos de concurrencia resueltos en C++, como los filósofos comensales."
+url = "https://github.com/albergm02/ThePerchRoute"

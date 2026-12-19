@@ -1,0 +1,12 @@
+# Entorno local y cachés de Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Materiales de trabajo que no se publican
+.github/profile/originals/
+.github/assets/reference/
+
+# Estado local de Spec Kit
+.specify/feature.json
+.specify/extensions/*/local-config.yml
