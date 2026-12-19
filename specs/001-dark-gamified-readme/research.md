@@ -117,7 +117,18 @@ confirmar:
 2. `<source media>` elige la variante correcta a 360, 800, 1024 y 1440 px, en ambos temas.
 3. Ancho real de la columna del README en el perfil. Se parte de unos 846 px.
 
-**Plan alternativo**: si falla el punto 1, el banner y la escena se exportan como imagen plana de menos
+**Resultado (2026-12-19)**, rama `001-dark-gamified-readme`, revisado por Alberto:
+
+| Punto | Resultado |
+|---|---|
+| WebP incrustado en SVG | Se ve en escritorio (modo claro y oscuro) y en móvil. Firefox y Edge sin verificar |
+| `<source media>` | Cambia a la variante estrecha en móvil y mantiene la ancha en escritorio |
+| Enlace Markdown con imagen y `<details>` | Funcionan |
+| Ancho de la columna | Estimado con capturas, no con DevTools: unos 810 px en la vista de archivo (pantalla de 1920 px), unos 870 px en la maqueta del perfil y unos 310 px de contenido en una pantalla móvil de 404 px |
+
+**Decisión**: ancho base de 846 px y 300 px (antes 360 px), con texto de al menos 14 px en la variante estrecha. En un móvil de 360 px el contenido mide unos 266 px y el texto de 14 px se verá a unos 12 px. Las imágenes usan `width="100%"`, así que el ancho solo fija la proporción del diseño.
+
+**Plan alternativo** (no ha hecho falta): si falla el punto 1, el banner y la escena se exportan como imagen plana de menos
 de 500 KB. Si falla el punto 2, se usa solo la variante estrecha en tarjetas individuales.
 
 ## 9. Logos, emojis y fuente

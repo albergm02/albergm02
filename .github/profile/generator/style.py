@@ -13,10 +13,12 @@ GOLD = "#FFC857"
 TEXT = "#E6EDF3"
 
 WIDE_WIDTH = 846
-NARROW_WIDTH = 360
+NARROW_WIDTH = 300
 CARD_RADIUS = 10
 CARD_BORDER_WIDTH = 1
 MIN_TEXT_PX = 12
+# En la variante estrecha la imagen se reduce hasta ~0,9: 14 px de diseño siguen por encima de 12 px.
+MIN_TEXT_PX_NARROW = 14
 
 # Variante estrecha, usada con <source media> (móvil y tabletas).
 NARROW_MEDIA = "(max-width: 540px), (min-width: 768px) and (max-width: 1100px)"

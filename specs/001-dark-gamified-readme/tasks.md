@@ -45,8 +45,8 @@ por separado.
 ### Prueba técnica
 
 - [X] T006 Crear `.github/profile/prueba.md` con los patrones de `contracts/readme-and-generator.md` y dos SVG mínimos con WebP incrustado, `.github/assets/generated/prueba-ancho.svg` y `.github/assets/generated/prueba-estrecho.svg`
-- [ ] T007 (Alberto) Autorizar la subida de la rama y comprobar `.github/profile/prueba.md` en GitHub con los puntos 1 y 2 de `research.md` §8: Chrome, Firefox, Edge y un móvil, en ambos temas
-- [ ] T008 Medir la columna real del README en `https://github.com/albergm02`, anotar los resultados en `research.md` §8, ajustar el ancho base en `contracts/readme-and-generator.md` o aplicar el plan alternativo, y borrar los tres archivos de prueba
+- [X] T007 (Alberto) Autorizar la subida de la rama y comprobar `.github/profile/prueba.md` en GitHub con los puntos 1 y 2 de `research.md` §8: Chrome, Firefox, Edge y un móvil, en ambos temas — revisado escritorio oscuro, móvil y modo claro; Firefox y Edge sin verificar
+- [X] T008 Medir la columna real del README en `https://github.com/albergm02`, anotar los resultados en `research.md` §8, ajustar el ancho base en `contracts/readme-and-generator.md` o aplicar el plan alternativo, y borrar los tres archivos de prueba
 
 ### Núcleo del generador
 

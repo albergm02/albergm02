@@ -74,9 +74,9 @@ o archivo corregir y no dejan cambios a medias.
 
 | Elemento | Valor |
 |---|---|
-| Ancho base | 846 px (ancho) y 360 px (estrecho); se ajusta tras la prueba técnica |
+| Ancho base | 846 px (ancho) y 300 px (estrecho). Medidas en la prueba técnica de `research.md` §8 |
 | Tarjeta | Fondo `#161B22`, borde `#30363D` de 1 px, radio de 10 px |
 | Fuente | Inter 400 y 700 |
-| Texto mínimo | 12 px al tamaño en que se ve |
+| Texto mínimo | 12 px al tamaño en que se ve: 12 px de diseño en la variante ancha y 14 px en la estrecha |
 | Stack, variante ancha | Backend (7 baldosas en dos filas) junto a Bases de datos; debajo, Herramientas junto a Metodología |
 | Títulos de tarjeta | `#FF9F5A` en estadísticas, `#E6EDF3` en el resto |
