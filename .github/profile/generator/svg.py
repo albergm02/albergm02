@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import html
+import math
 from pathlib import Path
 
 from . import assets, style, text
@@ -43,6 +44,42 @@ class Canvas:
             x, y, w, h, style.CARD,
             stroke=style.BORDER, stroke_width=style.CARD_BORDER_WIDTH, radius=style.CARD_RADIUS,
         )
+
+    def circle(self, cx, cy, r, fill="none", stroke=None, stroke_width=0) -> None:
+        attrs = f'cx="{cx}" cy="{cy}" r="{r}" fill="{fill}"'
+        if stroke:
+            attrs += f' stroke="{stroke}" stroke-width="{stroke_width}"'
+        self._body.append(f"<circle {attrs}/>")
+
+    def arc(self, cx, cy, r, start_deg, end_deg, stroke, width, linecap="butt") -> None:
+        """Arco de circunferencia en sentido horario. 0° es la derecha; -90° es arriba."""
+        def point(deg):
+            return cx + r * math.cos(math.radians(deg)), cy + r * math.sin(math.radians(deg))
+
+        (x1, y1), (x2, y2) = point(start_deg), point(end_deg)
+        large = 1 if end_deg - start_deg > 180 else 0
+        self._body.append(
+            f'<path d="M{x1:.2f} {y1:.2f}A{r} {r} 0 {large} 1 {x2:.2f} {y2:.2f}" fill="none" '
+            f'stroke="{stroke}" stroke-width="{width}" stroke-linecap="{linecap}"/>'
+        )
+
+    def ring(self, cx, cy, r, width, fraction, track, color) -> None:
+        """Anillo de progreso: pista completa y arco desde arriba que cubre `fraction`."""
+        self.circle(cx, cy, r, stroke=track, stroke_width=width)
+        if fraction > 0:
+            self.arc(cx, cy, r, -90, -90 + 360 * min(fraction, 0.9999), color, width, "round")
+
+    def donut(self, cx, cy, r, width, fractions: list[float], colors: list[str], gap_deg=2.0) -> None:
+        start = -90.0
+        for fraction, color in zip(fractions, colors):
+            if fraction <= 0:
+                continue
+            if fraction >= 0.999:
+                self.circle(cx, cy, r, stroke=color, stroke_width=width)
+                return
+            end = start + 360 * fraction
+            self.arc(cx, cy, r, start + gap_deg / 2, end - gap_deg / 2, color, width)
+            start = end
 
     def gradient(self, colors: list[str], x1=0, y1=0, x2=1, y2=0, opacities: list[float] | None = None) -> str:
         """Define un degradado con id único y devuelve la referencia para `fill`."""

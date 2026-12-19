@@ -122,17 +122,17 @@ token inválido da error sin modificar archivos.
 
 ### Tests for User Story 3
 
-- [ ] T037 [P] [US3] Crear `.github/profile/tests/test_stats.py` con los cálculos de `contracts/stats.md`: ejemplo de 388 de experiencia, cuenta a cero, porcentajes que suman 100, repositorios privados excluidos y respuesta parcial rechazada
+- [X] T037 [P] [US3] Crear `.github/profile/tests/test_stats.py` con los cálculos de `contracts/stats.md`: ejemplo de 388 de experiencia, cuenta a cero, porcentajes que suman 100, repositorios privados excluidos y respuesta parcial rechazada
 
 ### Implementation for User Story 3
 
-- [ ] T038 [P] [US3] Implementar las consultas en `.github/profile/generator/github_api.py` según `contracts/stats.md`, filtrando siempre lo público y fallando ante errores o datos parciales
-- [ ] T039 [US3] Implementar los cálculos en `.github/profile/generator/stats.py` y la lectura y escritura de `.github/profile/stats.json`, según `data-model.md` `Estadísticas de la cuenta.commits`, `Estadísticas de la cuenta.prs`, `Estadísticas de la cuenta.repos_contribuidos`, `Estadísticas de la cuenta.lenguajes`, `Estadísticas de la cuenta.dias`, `Estadísticas de la cuenta.total_anual` y `Estadísticas de la cuenta.actualizado` (depende de T038)
-- [ ] T040 [US3] Implementar en `.github/profile/generator/sections/estadisticas.py` las tres tarjetas: cifras con anillo de nivel, donut «Lenguajes en mis repos públicos» y «Activity Board» como máquina arcade, con la fecha de actualización (FR-014 y FR-016)
-- [ ] T041 [US3] Añadir `--stats` a `.github/profile/build.py`, sin tocar ningún archivo si falla la consulta (FR-018)
-- [ ] T042 [US3] Sustituir en `README.md` las estadísticas, los trofeos y la serpiente por el bloque del contrato, con las cifras y la regla del nivel en texto (FR-021)
-- [ ] T043 [P] [US3] Crear `.github/workflows/profile.yml` según «Workflow» de `contracts/stats.md`, con `--check`, pytest, rebase previo y un único commit solo si hay cambios, y eliminar `.github/workflows/snake.yml`
-- [ ] T044 [US3] Generar las estadísticas reales y completar la sección 2 de `quickstart.md`, incluida la prueba con token inválido
+- [X] T038 [P] [US3] Implementar las consultas en `.github/profile/generator/github_api.py` según `contracts/stats.md`, filtrando siempre lo público y fallando ante errores o datos parciales
+- [X] T039 [US3] Implementar los cálculos en `.github/profile/generator/stats.py` y la lectura y escritura de `.github/profile/stats.json`, según `data-model.md` `Estadísticas de la cuenta.commits`, `Estadísticas de la cuenta.prs`, `Estadísticas de la cuenta.repos_contribuidos`, `Estadísticas de la cuenta.lenguajes`, `Estadísticas de la cuenta.dias`, `Estadísticas de la cuenta.total_anual` y `Estadísticas de la cuenta.actualizado` (depende de T038)
+- [X] T040 [US3] Implementar en `.github/profile/generator/sections/estadisticas.py` las tres tarjetas: cifras con anillo de nivel, donut «Lenguajes en mis repos públicos» y «Activity Board» como máquina arcade, con la fecha de actualización (FR-014 y FR-016)
+- [X] T041 [US3] Añadir `--stats` a `.github/profile/build.py`, sin tocar ningún archivo si falla la consulta (FR-018)
+- [X] T042 [US3] Sustituir en `README.md` las estadísticas, los trofeos y la serpiente por el bloque del contrato, con las cifras y la regla del nivel en texto (FR-021)
+- [X] T043 [P] [US3] Crear `.github/workflows/profile.yml` según «Workflow» de `contracts/stats.md`, con `--check`, pytest, rebase previo y un único commit solo si hay cambios, y eliminar `.github/workflows/snake.yml`
+- [X] T044 [US3] Generar las estadísticas reales y completar la sección 2 de `quickstart.md`, incluida la prueba con token inválido
 
 **Checkpoint**: todo el README usa el nuevo diseño y `--check` termina sin errores
 

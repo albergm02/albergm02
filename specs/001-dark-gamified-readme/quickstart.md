@@ -39,6 +39,19 @@ coinciden con esta búsqueda pública:
 **Prueba de fallo**: con `$env:GITHUB_TOKEN = "invalido"`, el comando da error y `git status` no muestra
 cambios nuevos.
 
+**Resultado verificado (2026-12-19)**:
+
+| Comprobación | Resultado |
+|---|---|
+| Commits, PRs y repos | 382, 6 y 10: coinciden con una consulta independiente a la API |
+| Nivel | 6 (388 de 490 puntos, 22 % de avance), como en `contracts/stats.md` |
+| Token inválido | Sale con código 3 y «GitHub respondió 401»; `git status` idéntico y sin `stats.json` |
+| Sin `GITHUB_TOKEN` | Sale con código 2 y pide la variable |
+| Repos privados | Descartados en `stats.compute`, con pruebas que usan repos privados simulados |
+
+Pendiente de comprobar en GitHub tras fusionar: la ejecución del workflow (sección 5) y que su token
+reproduce las mismas cifras públicas.
+
 ## 3. Mantenimiento (historia 4)
 
 1. Cambia la descripción de una tarjeta en `content.toml` y añade una tecnología.

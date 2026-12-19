@@ -61,35 +61,32 @@ Junior Backend Developer en Insurea Technologies · Salamanca, España · [Web](
 </details>
 <!-- perfil:stack:fin -->
 
+<!-- perfil:estadisticas:inicio -->
 ## 📊 Estadísticas de GitHub
 
-<p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=albergm02&show_icons=true&hide_border=false&include_all_commits=true&count_private=true&title_color=E07A5F&text_color=5C3A2A&icon_color=FF9F80&bg_color=FFF3E6&border_color=FFD1A9&border_radius=16" alt="Estadísticas de GitHub"/>
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=albergm02&layout=compact&langs_count=8&title_color=E07A5F&text_color=5C3A2A&bg_color=FFF3E6&border_color=FFD1A9&border_radius=16" alt="Lenguajes más usados"/>
-</p>
+<div align="center">
 
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=albergm02&hide_border=false&background=FFF3E6&border=FFD1A9&stroke=FFD1A9&ring=FF9F80&fire=FF8A65&currStreakNum=5C3A2A&currStreakLabel=E07A5F&sideNums=5C3A2A&sideLabels=8A5A44&dates=8A5A44&border_radius=16" alt="Racha de contribuciones"/>
-</p>
+<picture>
+  <source media="(max-width: 540px), (min-width: 768px) and (max-width: 1100px)" srcset=".github/assets/generated/estadisticas-estrecho.svg">
+  <img src=".github/assets/generated/estadisticas-ancho.svg" width="100%" alt="Estadísticas públicas de GitHub actualizadas el 19/12/2026. Nivel 6 (388 puntos): 382 commits, 6 pull requests y 10 repos con contribuciones. Lenguajes en mis repos públicos: C# 21 %, TypeScript 19 %, JavaScript 18 %, ASP.NET 15 %, Vue 11 %, Otros 16 %. Activity Board: 286 contribuciones en el último año.">
+</picture>
 
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=albergm02&bg_color=FFF3E6&color=E07A5F&line=FF9F80&point=5C3A2A&area=true&area_color=FFD1A9&hide_border=true&radius=16" alt="Gráfico de actividad" width="95%"/>
-</p>
+</div>
 
-### 🏆 Trofeos
+Datos públicos de mi cuenta, actualizados el 19/12/2026.
 
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=albergm02&theme=flat&no-frame=true&no-bg=true&margin-w=12&row=1&column=7" alt="Trofeos de GitHub"/>
-</p>
+<details>
+<summary>Ver esta sección en texto y cómo se calcula el nivel</summary>
 
-## 🐍 Mi calendario de contribuciones
+- **Nivel 6**: 388 puntos de 490 para el nivel 7.
+- **Commits**: 382. **Pull requests**: 6. **Repos con contribuciones**: 10.
+- **Lenguajes en mis repos públicos**: C# 21 %, TypeScript 19 %, JavaScript 18 %, ASP.NET 15 %, Vue 11 %, Otros 16 %.
+- **Contribuciones en el último año**: 286.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/albergm02/albergm02/output/github-snake-dark.svg"/>
-    <img alt="Snake de contribuciones" src="https://raw.githubusercontent.com/albergm02/albergm02/output/github-snake.svg" width="100%"/>
-  </picture>
-</p>
+Solo cuenta actividad pública de GitHub. Los puntos son `commits + pull requests`. El nivel es la parte entera de `√(puntos / 10)`, así que el nivel N empieza en `10·N²` puntos. El anillo muestra el avance hacia el siguiente nivel.
+
+</details>
+<!-- perfil:estadisticas:fin -->
 
 <!-- perfil:proyectos:inicio -->
 ## 🚀 Proyectos destacados

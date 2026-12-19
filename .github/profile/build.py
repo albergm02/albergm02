@@ -2,6 +2,7 @@
 
     python .github/profile/build.py            genera y escribe el README y los SVG
     python .github/profile/build.py --check    valida sin escribir nada
+    python .github/profile/build.py --stats    además consulta GitHub y actualiza stats.json (necesita GITHUB_TOKEN)
 
 Todo se genera en una carpeta temporal. Si alguna validación falla, no se toca el
 repositorio: el README y los SVG anteriores siguen publicados.
@@ -10,13 +11,15 @@ repositorio: el README y los SVG anteriores siguen publicados.
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
-from generator import assets, checks, content, readme
-from generator.sections import contacto, hero, proyectos, sobre_mi, stack
+from generator import assets, checks, content, github_api, readme, stats
+from generator.sections import contacto, estadisticas, hero, proyectos, sobre_mi, stack
 
 PROFILE = Path(__file__).resolve().parent
 REPO = PROFILE.parent.parent
@@ -30,11 +33,12 @@ SECTIONS: list = [
     (hero.NAME, hero.render),
     (sobre_mi.NAME, sobre_mi.render),
     (stack.NAME, stack.render),
+    (estadisticas.NAME, estadisticas.render),
     (proyectos.NAME, proyectos.render),
     (contacto.NAME, contacto.render),
 ]
 
-EXIT_OK, EXIT_PROBLEMS, EXIT_CONFIG = 0, 1, 2
+EXIT_OK, EXIT_PROBLEMS, EXIT_CONFIG, EXIT_API = 0, 1, 2, 3
 
 
 def _resolver(out: Path):
@@ -59,12 +63,27 @@ def _stale(new_readme: str, out: Path) -> list[str]:
     return problems
 
 
-def build(content_path: Path, check_only: bool, draft: bool = False) -> int:
+def build(content_path: Path, check_only: bool, draft: bool = False, fetch_stats: bool = False) -> int:
     try:
         data = content.load(content_path)
     except content.ContentError as exc:
         print(f"✗ Configuración: {exc}")
         return EXIT_CONFIG
+
+    # Las estadísticas se obtienen antes de tocar nada: si fallan, el repositorio queda como estaba.
+    try:
+        if fetch_stats:
+            token = os.environ.get("GITHUB_TOKEN")
+            if not token:
+                print("✗ Falta la variable de entorno GITHUB_TOKEN para consultar GitHub")
+                return EXIT_CONFIG
+            now = datetime.now(timezone.utc)
+            data["stats"] = stats.compute(github_api.fetch(data["perfil"]["usuario"], token, now), now)
+        else:
+            data["stats"] = stats.load()
+    except (github_api.ApiError, stats.StatsError) as exc:
+        print(f"✗ Estadísticas: {exc}")
+        return EXIT_API if fetch_stats else EXIT_CONFIG
 
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "generated"
@@ -104,6 +123,8 @@ def build(content_path: Path, check_only: bool, draft: bool = False) -> int:
         for f in sorted(out.iterdir()):
             shutil.copy2(f, GENERATED / f.name)
         README.write_text(new_readme, encoding="utf-8")
+        if fetch_stats:
+            stats.save(data["stats"])
         print(f"✓ README escrito; {len(list(out.iterdir()))} archivo(s) en {GENERATED.relative_to(REPO)}")
         return EXIT_OK
 
@@ -113,12 +134,13 @@ def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="valida sin escribir nada")
+    parser.add_argument("--stats", action="store_true", help="consulta GitHub y actualiza stats.json (necesita GITHUB_TOKEN)")
     parser.add_argument("--draft", action="store_true", help="escribe aunque falten ilustraciones o queden secciones antiguas")
     parser.add_argument("--content", type=Path, default=DEFAULT_CONTENT, help="archivo de contenido alternativo")
     args = parser.parse_args(argv)
-    if args.check and args.draft:
-        parser.error("--check y --draft no se pueden combinar")
-    return build(args.content, args.check, args.draft)
+    if args.check and (args.draft or args.stats):
+        parser.error("--check no se puede combinar con --draft ni con --stats")
+    return build(args.content, args.check, args.draft, args.stats)
 
 
 if __name__ == "__main__":

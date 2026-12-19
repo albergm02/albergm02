@@ -5,15 +5,28 @@ from pathlib import Path
 
 import pytest
 
-from generator import checks, content, style
-from generator.sections import contacto, hero, proyectos, sobre_mi, stack
+from datetime import datetime, timezone
+
+from generator import assets, checks, content, stats, style
+from generator.sections import contacto, estadisticas, hero, proyectos, sobre_mi, stack
 
 CONTENT = Path(__file__).resolve().parents[1] / "content.toml"
 
 
+RAW_STATS = {
+    "commits": [{"repo": "u/a", "private": False, "count": 300}, {"repo": "u/b", "private": False, "count": 82}],
+    "prs": 6,
+    "languages": [{"private": False, "languages": {"C#": 60, "TypeScript": 40, "Python": 5}}],
+    "calendar": [{"date": f"2026-12-{d:02d}", "count": d % 5} for d in range(1, 20)],
+    "total_year": 286,
+}
+
+
 @pytest.fixture(scope="module")
 def data():
-    return content.load(CONTENT)
+    d = content.load(CONTENT)
+    d["stats"] = stats.compute(RAW_STATS, datetime(2026, 12, 19, 10, tzinfo=timezone.utc))
+    return d
 
 
 def _render(module, data, tmp_path):
@@ -47,13 +60,14 @@ def test_contacto_tiene_un_boton_enlazado_por_canal(data, tmp_path):
     assert "<a " not in block
 
 
+@pytest.mark.skipif(assets.illustration_path("banner-salamanca").exists(), reason="ya existen las ilustraciones")
 def test_las_ilustraciones_que_faltan_se_registran_como_provisionales(data, tmp_path):
     _, placeholders = _render(hero, data, tmp_path)
     assert {"banner-salamanca.webp", "banner-escritorio.webp"} <= set(placeholders)
 
 
 def test_los_bloques_generados_cumplen_las_validaciones(data, tmp_path):
-    bloques = "\n\n".join(_render(m, data, tmp_path)[0] for m in (hero, sobre_mi, stack, proyectos, contacto))
+    bloques = "\n\n".join(_render(m, data, tmp_path)[0] for m in (hero, sobre_mi, stack, estadisticas, proyectos, contacto))
     errores = checks.run(
         bloques,
         lambda src: tmp_path / Path(src).name,
@@ -63,14 +77,14 @@ def test_los_bloques_generados_cumplen_las_validaciones(data, tmp_path):
 
 
 def test_ningun_svg_supera_el_peso_maximo(data, tmp_path):
-    for m in (hero, sobre_mi, stack, proyectos, contacto):
+    for m in (hero, sobre_mi, stack, estadisticas, proyectos, contacto):
         _render(m, data, tmp_path)
     for f in tmp_path.glob("*.svg"):
         assert f.stat().st_size < style.MAX_IMAGE_BYTES, f.name
 
 
 def test_los_svg_no_cargan_nada_externo(data, tmp_path):
-    for m in (hero, sobre_mi, stack, proyectos, contacto):
+    for m in (hero, sobre_mi, stack, estadisticas, proyectos, contacto):
         _render(m, data, tmp_path)
     for f in tmp_path.glob("*.svg"):
         texto = f.read_text(encoding="utf-8")
@@ -119,3 +133,26 @@ def test_content_exige_que_la_url_sea_la_del_repositorio(data):
     roto = {**data, "proyectos": [{**data["proyectos"][0], "url": "https://example.com/x"}]}
     with pytest.raises(content.ContentError, match="url debe ser"):
         content.validate(roto)
+
+
+def test_estadisticas_muestran_las_cifras_reales_y_el_texto_equivalente(data, tmp_path):
+    block, _ = _render(estadisticas, data, tmp_path)
+    st = data["stats"]
+    assert (tmp_path / "estadisticas-ancho.svg").exists() and (tmp_path / "estadisticas-estrecho.svg").exists()
+    assert block.startswith("## 📊 Estadísticas de GitHub")
+    assert "382 commits" in block and "Nivel 6" in block and "actualizados el 19/12/2026" in block
+    assert "Lenguajes en mis repos públicos" in block
+    assert all(f"{l['nombre']} {l['porcentaje']} %" in block for l in st["lenguajes"])
+    assert "√(puntos / 10)" in block  # la regla del nivel está publicada
+
+
+def test_estadisticas_sin_actividad_ni_lenguajes_no_rompen_el_dibujo(data, tmp_path):
+    vacio = stats.compute({**RAW_STATS, "commits": [], "prs": 0, "languages": [], "calendar": [], "total_year": 0},
+                          datetime(2026, 12, 19, tzinfo=timezone.utc))
+    block, _ = _render(estadisticas, {**data, "stats": vacio}, tmp_path)
+    assert "sin código público todavía" in block and "Nivel 0" in block
+
+
+def test_las_estadisticas_no_usan_ninguna_categoria_subjetiva(data, tmp_path):
+    block, _ = _render(estadisticas, data, tmp_path)
+    assert "Intermediate" not in block and "Junior" not in block
