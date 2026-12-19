@@ -26,13 +26,13 @@ def _label(p: dict) -> str:
     )
 
 
-def _greeting(c: Canvas, p: dict, cx: float, y: float, size: int) -> None:
+def _greeting(c: Canvas, p: dict, cx: float, y: float, size: int, outline: str | None = None) -> None:
     """«✨ ¡HOLA, SOY ✨» centrado en cx, con y como línea base."""
     w = text.width(p["saludo"], size, "bold")
     total = size + GAP + w + GAP + size
     x = cx - total / 2
     c.emoji("✨", x, y - size + 2, size)
-    c.text(p["saludo"], size, x + size + GAP, y, style.TEXT, "bold")
+    c.text(p["saludo"], size, x + size + GAP, y, style.TEXT, "bold", outline=outline)
     c.emoji("✨", x + size + GAP + w + GAP, y - size + 2, size)
 
 
@@ -48,15 +48,15 @@ def _wide(p: dict) -> Canvas:
     half = w / 2
     c.image(assets.illustration_path("banner-salamanca"), 0, 0, half, h)
     c.image(assets.illustration_path("banner-escritorio"), half, 0, half, h)
-    scrim = c.gradient([style.BG, style.BG, style.BG], opacities=[0, 0.72, 0.72])
+    scrim = c.gradient([style.BG, style.BG, style.BG], opacities=[0, 0.5, 0.5])
     c.rect(230, 0, w - 230, h, scrim)
 
-    cx = 575
-    _greeting(c, p, cx, 70, 20)
+    cx = 560
+    _greeting(c, p, cx, 70, 20, style.BG)
     _fit(p["nombre_banner"], 44, "bold", 470, "El nombre del banner")
-    c.text(p["nombre_banner"], 44, cx, 124, c.gradient([style.ORANGE, style.GOLD]), "bold", "middle")
+    c.text(p["nombre_banner"], 44, cx, 124, c.gradient([style.ORANGE, style.GOLD]), "bold", "middle", outline=style.BG)
     sub = text.wrap(p["subtitulo"], 14, 500, 1)[0]
-    c.text(sub, 14, cx, 154, style.TEXT, "regular", "middle")
+    c.text(sub, 14, cx, 154, style.TEXT, "regular", "middle", outline=style.BG)
 
     blocks = _pill_blocks(p)
     widths = [PAD + EMOJI + GAP + text.width(t, 12, "bold") + PAD for _, t in blocks]

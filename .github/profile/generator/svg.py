@@ -95,15 +95,21 @@ class Canvas:
         )
         return f"url(#{gid})"
 
-    def text(self, value: str, size: float, x, y, fill: str, weight: str = "regular", anchor: str = "start") -> None:
+    def text(self, value: str, size: float, x, y, fill: str, weight: str = "regular", anchor: str = "start",
+             outline: str | None = None) -> None:
+        """Texto como trazados. `outline` añade un contorno por detrás para leerse sobre ilustraciones."""
         d = text.path(value, size, x, y, weight=weight, anchor=anchor)
-        self._body.append(f'<path d="{d}" fill="{fill}"/>')
+        extra = (
+            f' stroke="{outline}" stroke-width="{max(3.0, size / 8):.1f}" stroke-linejoin="round" paint-order="stroke"'
+            if outline else ""
+        )
+        self._body.append(f'<path d="{d}" fill="{fill}"{extra}/>')
 
     def emoji(self, char: str, x, y, size) -> None:
         """Dibuja un emoji (Twemoji) en la esquina superior izquierda (x, y)."""
         self.image(assets.emoji_path(char), x, y, size, size)
 
-    def image(self, path: Path | str, x, y, w, h) -> None:
+    def image(self, path: Path | str, x, y, w, h, radius: float = 0) -> None:
         """Incrusta un archivo. Si falta, deja un panel provisional y lo registra."""
         p = Path(path)
         if not p.exists():
@@ -117,8 +123,13 @@ class Canvas:
         if mime is None:
             raise ValueError(f"Formato de imagen no soportado: {p.name}")
         data = base64.b64encode(p.read_bytes()).decode("ascii")
+        clip = ""
+        if radius:
+            cid = self._next_id("clip")
+            self._defs.append(f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}"/></clipPath>')
+            clip = f' clip-path="url(#{cid})"'
         self._body.append(
-            f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid meet" '
+            f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid meet"{clip} '
             f'href="data:{mime};base64,{data}"/>'
         )
 

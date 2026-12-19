@@ -33,7 +33,9 @@ def _card(c: Canvas, x: float, y: float, w: float, t: dict, *, icon: int, title:
     elif needed > h:
         raise text.TextError(f"La tarjeta «{t['titulo']}» necesita {needed:.0f} px de alto y tiene {h:.0f}")
     c.card(x, y, w, h)
-    c.image(assets.illustration_path(t["icono"]), x + PAD, y + (h - icon) / 2, icon, icon)
+    top = y + (h - icon) / 2
+    c.rect(x + PAD, top, icon, icon, style.BG, radius=10)  # baldosa: el fondo de la imagen se funde con ella
+    c.image(assets.illustration_path(t["icono"]), x + PAD, top, icon, icon, radius=10)
     base = y + 16 + title
     c.emoji(t["emoji"], text_x, base - title + 1, title)
     c.text(t["titulo"], title, text_x + title + 6, base, style.TEXT, "bold")
