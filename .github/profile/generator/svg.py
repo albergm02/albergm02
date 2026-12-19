@@ -11,7 +11,7 @@ import base64
 import html
 from pathlib import Path
 
-from . import style, text
+from . import assets, style, text
 
 MIME = {".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml"}
 
@@ -44,12 +44,14 @@ class Canvas:
             stroke=style.BORDER, stroke_width=style.CARD_BORDER_WIDTH, radius=style.CARD_RADIUS,
         )
 
-    def gradient(self, colors: list[str], x1=0, y1=0, x2=1, y2=0) -> str:
+    def gradient(self, colors: list[str], x1=0, y1=0, x2=1, y2=0, opacities: list[float] | None = None) -> str:
         """Define un degradado con id único y devuelve la referencia para `fill`."""
         gid = self._next_id("grad")
         last = max(len(colors) - 1, 1)
+        opacities = opacities or [1.0] * len(colors)
         stops = "".join(
-            f'<stop offset="{i / last:.2f}" stop-color="{c}"/>' for i, c in enumerate(colors)
+            f'<stop offset="{i / last:.2f}" stop-color="{c}" stop-opacity="{o}"/>'
+            for i, (c, o) in enumerate(zip(colors, opacities))
         )
         self._defs.append(
             f'<linearGradient id="{gid}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">{stops}</linearGradient>'
@@ -59,6 +61,10 @@ class Canvas:
     def text(self, value: str, size: float, x, y, fill: str, weight: str = "regular", anchor: str = "start") -> None:
         d = text.path(value, size, x, y, weight=weight, anchor=anchor)
         self._body.append(f'<path d="{d}" fill="{fill}"/>')
+
+    def emoji(self, char: str, x, y, size) -> None:
+        """Dibuja un emoji (Twemoji) en la esquina superior izquierda (x, y)."""
+        self.image(assets.emoji_path(char), x, y, size, size)
 
     def image(self, path: Path | str, x, y, w, h) -> None:
         """Incrusta un archivo. Si falta, deja un panel provisional y lo registra."""

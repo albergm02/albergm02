@@ -76,15 +76,15 @@ obtiene la misma información.
 ### Implementation for User Story 1
 
 - [ ] T018 [P] [US1] (Alberto) Generar las siete ilustraciones con los prompts de `contracts/illustrations.md`, comprobar sus criterios de aceptación y dejar los originales en `.github/profile/originals/`
-- [ ] T019 [P] [US1] Copiar a `.github/assets/logos/` los emojis de Twemoji ✨ 📍 🚀 🎓 💼 ⚡ 🤝 y los logos de correo, LinkedIn, Instagram y web, y guardar las licencias en la misma carpeta
-- [ ] T020 [P] [US1] Implementar `.github/profile/prepare_illustrations.py` para convertir los originales según `data-model.md` `Ilustración.Archivo` y `Ilustración.Medidas y peso`
-- [ ] T021 [US1] Añadir a `.github/profile/generator/content.py` las tarjetas, según `data-model.md` `Tarjeta de presentación.titulo`, `Tarjeta de presentación.emoji`, `Tarjeta de presentación.descripcion` y `Tarjeta de presentación.icono`, y los canales, según `data-model.md` `Canal de contacto.nombre`, `Canal de contacto.url` y `Canal de contacto.logo`
-- [ ] T022 [US1] Crear `.github/profile/content.toml` con el perfil, las cuatro tarjetas (FR-002, FR-003 y FR-007) y los cuatro canales del README actual (FR-032)
-- [ ] T023 [P] [US1] Implementar el hero ancho y estrecho en `.github/profile/generator/sections/hero.py`: dos ilustraciones fundidas, nombre en degradado y píldora de tres bloques (FR-001 a FR-003)
-- [ ] T024 [P] [US1] Implementar «Sobre mí» en `.github/profile/generator/sections/sobre_mi.py`: cuadrícula 2×2 con la escena a la derecha, y una columna en la variante estrecha (FR-006 a FR-008)
-- [ ] T025 [P] [US1] Implementar los botones de contacto en `.github/profile/generator/sections/contacto.py` (FR-032)
-- [ ] T026 [US1] Sustituir en `README.md` el hero, «Sobre mí» y «Contacto» por los bloques del contrato, con el H1 y la línea de texto real, el enlace a albertogm.dev y la invitación a colaborar. Eliminar la animación de texto, los separadores, los badges de visitas y ubicación y el pie ondulado (FR-004, FR-005, FR-009, FR-019 y FR-020)
-- [ ] T027 [US1] Registrar las tres secciones en `.github/profile/build.py`, generar las imágenes en `.github/assets/generated/` y corregir lo que no encaje a 846 y 360 px
+- [X] T019 [P] [US1] Copiar a `.github/assets/logos/` los emojis de Twemoji ✨ 📍 🚀 🎓 💼 ⚡ 🤝 y los logos de correo, LinkedIn, Instagram y web, y guardar las licencias en la misma carpeta
+- [X] T020 [P] [US1] Implementar `.github/profile/prepare_illustrations.py` para convertir los originales según `data-model.md` `Ilustración.Archivo` y `Ilustración.Medidas y peso`
+- [X] T021 [US1] Añadir a `.github/profile/generator/content.py` las tarjetas, según `data-model.md` `Tarjeta de presentación.titulo`, `Tarjeta de presentación.emoji`, `Tarjeta de presentación.descripcion` y `Tarjeta de presentación.icono`, y los canales, según `data-model.md` `Canal de contacto.nombre`, `Canal de contacto.url` y `Canal de contacto.logo`
+- [X] T022 [US1] Crear `.github/profile/content.toml` con el perfil, las cuatro tarjetas (FR-002, FR-003 y FR-007) y los cuatro canales del README actual (FR-032)
+- [X] T023 [P] [US1] Implementar el hero ancho y estrecho en `.github/profile/generator/sections/hero.py`: dos ilustraciones fundidas, nombre en degradado y píldora de tres bloques (FR-001 a FR-003)
+- [X] T024 [P] [US1] Implementar «Sobre mí» en `.github/profile/generator/sections/sobre_mi.py`: cuadrícula 2×2 con la escena a la derecha, y una columna en la variante estrecha (FR-006 a FR-008)
+- [X] T025 [P] [US1] Implementar los botones de contacto en `.github/profile/generator/sections/contacto.py` (FR-032)
+- [X] T026 [US1] Sustituir en `README.md` el hero, «Sobre mí» y «Contacto» por los bloques del contrato, con el H1 y la línea de texto real, el enlace a albertogm.dev y la invitación a colaborar. Eliminar la animación de texto, los separadores, los badges de visitas y ubicación y el pie ondulado (FR-004, FR-005, FR-009, FR-019 y FR-020)
+- [X] T027 [US1] Registrar las tres secciones en `.github/profile/build.py`, generar las imágenes en `.github/assets/generated/` y corregir lo que no encaje a 846 y 360 px
 - [ ] T028 [US1] Ejecutar `prepare_illustrations.py`, regenerar con las ilustraciones de `.github/assets/illustrations/` y comprobar que el texto del banner se lee sobre ellas (depende de T018)
 
 **Checkpoint**: historia 1 completa. `--check` solo debe señalar las secciones antiguas pendientes

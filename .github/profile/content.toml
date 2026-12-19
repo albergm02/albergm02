@@ -1,0 +1,61 @@
+# Contenido del perfil. Edita los textos aquí y ejecuta:  python .github/profile/build.py
+
+[perfil]
+usuario = "albergm02"
+nombre = "Alberto García"
+saludo = "¡HOLA, SOY"                      # el generador añade los ✨ a ambos lados
+nombre_banner = "ALBERTO GARCÍA!"
+subtitulo = "Junior Backend Developer • Python • MongoDB • Node.js • FastAPI"
+rol = "Junior Backend Developer"
+empresa = "Insurea Technologies"
+ciudad = "Salamanca, España"
+web = "https://albertogm.dev/"
+pildora = [
+  { texto = "Salamanca, España", emoji = "📍" },
+  { texto = "Backend Explorer", emoji = "🚀" },
+  { texto = "Universidad de Salamanca", emoji = "🎓" },
+]
+
+[[tarjetas]]
+titulo = "Formación"
+emoji = "🎓"
+descripcion = "Graduado en Ingeniería Informática por la Universidad de Salamanca."
+icono = "icono-formacion"
+
+[[tarjetas]]
+titulo = "Experiencia"
+emoji = "💼"
+descripcion = "Junior Backend Developer en Insurea Technologies (Python, Node.js)."
+icono = "icono-experiencia"
+
+[[tarjetas]]
+titulo = "Backend & APIs"
+emoji = "⚡"
+descripcion = "Desarrollo de APIs rápidas, microservicios y arquitectura de datos."
+icono = "icono-backend"
+
+[[tarjetas]]
+titulo = "Comunidad"
+emoji = "🤝"
+descripcion = "Interés por el código abierto, las metodologías ágiles y los nuevos retos."
+icono = "icono-comunidad"
+
+[[contacto]]
+nombre = "Correo"
+url = "mailto:alberto.g.m.0214@gmail.com"
+logo = "emoji-envelope.svg"
+
+[[contacto]]
+nombre = "LinkedIn"
+url = "https://www.linkedin.com/in/alberto-garc%C3%ADa-mart%C3%ADn-916871341/"
+logo = "linkedin.svg"
+
+[[contacto]]
+nombre = "Instagram"
+url = "https://www.instagram.com/beeto.gm"
+logo = "instagram.svg"
+
+[[contacto]]
+nombre = "Web"
+url = "https://albertogm.dev/"
+logo = "emoji-globe.svg"

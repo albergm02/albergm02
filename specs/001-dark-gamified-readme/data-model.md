@@ -13,7 +13,7 @@ combina para producir las imágenes y los bloques del README.
 |---|---|---|
 | `usuario` | texto | `albergm02` |
 | `nombre` | texto | Se usa en el H1 |
-| `saludo`, `nombre_banner`, `subtitulo` | texto | Literales de FR-002 |
+| `saludo`, `nombre_banner`, `subtitulo` | texto | Literales de FR-002. El saludo se escribe sin emojis (`¡HOLA, SOY`): el generador añade los ✨ a ambos lados |
 | `pildora` | lista de 3 | Cada bloque tiene `texto` y `emoji` (FR-003) |
 | `rol`, `empresa`, `ciudad` | texto | Línea de texto real bajo el H1 |
 | `web` | URL | https |

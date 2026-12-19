@@ -55,6 +55,7 @@ quede fuera es de edición libre.
 | `python .github/profile/build.py` | Regenera lo que depende de `content.toml` y conserva las últimas estadísticas | No |
 | `python .github/profile/build.py --stats` | Además, consulta y actualiza las estadísticas. Requiere `GITHUB_TOKEN` | Sí |
 | `python .github/profile/build.py --check` | Valida sin escribir nada | No |
+| `python .github/profile/build.py --draft` | Escribe aunque falten ilustraciones o queden secciones antiguas, y lista los problemas como avisos. Solo para ver el diseño en local | No |
 | `python .github/profile/prepare_illustrations.py` | Convierte los originales en WebP con su medida y peso | No |
 
 Todos terminan con código 0 si va bien. Si fallan, devuelven otro código, explican en español qué campo

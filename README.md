@@ -1,40 +1,42 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/albergm02/albergm02/main/assets/banner.svg" alt="Alberto García - Backend Developer" width="100%"/>
-</p>
+<!-- perfil:hero:inicio -->
+<div align="center">
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3200&pause=900&color=E07A5F&center=true&vCenter=true&width=640&lines=Ingeniero+Inform%C3%A1tico+por+la+Universidad+de+Salamanca+%F0%9F%8E%93;Junior+Backend+Developer+en+Insurea+Technologies+%F0%9F%92%BC;Python+%C2%B7+MongoDB+%C2%B7+Node.js+%F0%9F%9A%80;Apasionado+por+el+software+y+la+tecnolog%C3%ADa+%E2%9C%A8;Siempre+aprendiendo%2C+siempre+construyendo+%F0%9F%8C%B1" alt="Typing SVG"/>
-</p>
+<picture>
+  <source media="(max-width: 540px), (min-width: 768px) and (max-width: 1100px)" srcset=".github/assets/generated/hero-estrecho.svg">
+  <img src=".github/assets/generated/hero-ancho.svg" width="100%" alt="Banner con el casco histórico de Salamanca de noche y un escritorio de desarrollador. ¡HOLA, SOY ALBERTO GARCÍA! Junior Backend Developer • Python • MongoDB • Node.js • FastAPI. Etiquetas: Salamanca, España, Backend Explorer, Universidad de Salamanca.">
+</picture>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=albergm02&label=Visitas&color=FFB48F&style=flat-square&labelColor=5C3A2A" alt="Visitas"/>
-  <img src="https://img.shields.io/badge/📍_Salamanca,_España-FFD1A9?style=flat-square&labelColor=5C3A2A" alt="Ubicación"/>
-</p>
+# Alberto García
 
-<p align="center"><img src="https://raw.githubusercontent.com/albergm02/albergm02/main/assets/divider.svg" alt="" width="70%"/></p>
+Junior Backend Developer en Insurea Technologies · Salamanca, España · [Web](https://albertogm.dev/) · [LinkedIn](https://www.linkedin.com/in/alberto-garc%C3%ADa-mart%C3%ADn-916871341/) · [Correo](mailto:alberto.g.m.0214@gmail.com)
 
-## 👋🏻 Sobre mí
+</div>
+<!-- perfil:hero:fin -->
 
-<table>
-  <tr>
-    <td width="55%" valign="middle">
+<!-- perfil:sobre-mi:inicio -->
+## 👋 Sobre mí
 
-- 🎓 Graduado en **Ingeniería Informática** por la **Universidad de Salamanca**.
-- 💼 **Junior Backend Developer** en **Insurea Technologies**, trabajando en equipo con **Scrum** y **Kanban**.
-- 🔭 Trabajando en proyectos personales para seguir aprendiendo y construyendo mi portfolio.
-- 🌱 Ampliando conocimientos en desarrollo web full stack, bases de datos y arquitectura de software.
-- 👯 Abierto a colaborar en proyectos open source interesantes.
-- 💬 Pregúntame sobre **Python**, **MongoDB**, **Node.js** o metodologías ágiles.
-- 🌐 Mi web: [albertogm.dev](https://albertogm.dev/)
+<div align="center">
 
-  </td>
-    <td width="45%" align="center" valign="middle">
-      <img src="https://raw.githubusercontent.com/albergm02/albergm02/main/assets/coding.svg" alt="Ilustración de código" width="100%"/>
-    </td>
-  </tr>
-</table>
+<picture>
+  <source media="(max-width: 540px), (min-width: 768px) and (max-width: 1100px)" srcset=".github/assets/generated/sobre-mi-estrecho.svg">
+  <img src=".github/assets/generated/sobre-mi-ancho.svg" width="100%" alt="Cuatro tarjetas con una ilustración isométrica de un desarrollador con servidores y un gato. Formación: Graduado en Ingeniería Informática por la Universidad de Salamanca.; Experiencia: Junior Backend Developer en Insurea Technologies (Python, Node.js).; Backend &amp; APIs: Desarrollo de APIs rápidas, microservicios y arquitectura de datos.; Comunidad: Interés por el código abierto, las metodologías ágiles y los nuevos retos.">
+</picture>
 
-<p align="center"><img src="https://raw.githubusercontent.com/albergm02/albergm02/main/assets/divider.svg" alt="" width="70%"/></p>
+</div>
+
+🌐 Mi web: [albertogm.dev](https://albertogm.dev/)
+
+<details>
+<summary>Ver esta sección en texto</summary>
+
+- 🎓 **Formación**: Graduado en Ingeniería Informática por la Universidad de Salamanca.
+- 💼 **Experiencia**: Junior Backend Developer en Insurea Technologies (Python, Node.js).
+- ⚡ **Backend & APIs**: Desarrollo de APIs rápidas, microservicios y arquitectura de datos.
+- 🤝 **Comunidad**: Interés por el código abierto, las metodologías ágiles y los nuevos retos.
+
+</details>
+<!-- perfil:sobre-mi:fin -->
 
 ## 🛠️ Stack y forma de trabajo
 
@@ -71,8 +73,6 @@
   <sub>También he trabajado con C, C++ y Java durante la carrera.</sub>
 </p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/albergm02/albergm02/main/assets/divider.svg" alt="" width="70%"/></p>
-
 ## 📊 Estadísticas de GitHub
 
 <p align="center">
@@ -106,8 +106,6 @@
   <a href="https://github.com/albergm02/ThePerchRoute"><img src="https://github-readme-stats.vercel.app/api/pin/?username=albergm02&repo=ThePerchRoute&title_color=E07A5F&text_color=5C3A2A&icon_color=FF9F80&bg_color=FFF3E6&border_color=FFD1A9&border_radius=16" alt="ThePerchRoute"/></a>
 </p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/albergm02/albergm02/main/assets/divider.svg" alt="" width="70%"/></p>
-
 ## 🐍 Mi calendario de contribuciones
 
 <p align="center">
@@ -117,21 +115,14 @@
   </picture>
 </p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/albergm02/albergm02/main/assets/divider.svg" alt="" width="70%"/></p>
-
+<!-- perfil:contacto:inicio -->
 ## 📬 Contacto
 
-<p align="center">
-  <a href="https://www.instagram.com/beeto.gm"><img height="32" src="https://img.shields.io/badge/Instagram-FFB48F?style=for-the-badge&logo=instagram&logoColor=5C3A2A" alt="Instagram"/></a>
-  <a href="mailto:alberto.g.m.0214@gmail.com"><img height="32" src="https://img.shields.io/badge/Email-FFB48F?style=for-the-badge&logo=gmail&logoColor=5C3A2A" alt="Email"/></a>
-  <a href="https://www.linkedin.com/in/alberto-garc%C3%ADa-mart%C3%ADn-916871341/"><img height="32" src="https://img.shields.io/badge/LinkedIn-FFB48F?style=for-the-badge&logo=linkedin&logoColor=5C3A2A" alt="LinkedIn"/></a>
-  <a href="https://albertogm.dev/"><img height="32" src="https://img.shields.io/badge/Web-FFB48F?style=for-the-badge&logo=googlechrome&logoColor=5C3A2A" alt="Web"/></a>
-</p>
+Estoy abierto a colaborar en proyectos de código abierto y a charlar sobre backend. Escríbeme por el canal que prefieras.
 
-<p align="center">
-  📫 ¿Quieres contactarme? Escríbeme a <a href="mailto:alberto.g.m.0214@gmail.com">alberto.g.m.0214@gmail.com</a>
-</p>
+<div align="center">
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=140&section=footer&color=FFD1A9" alt="footer wave" width="100%"/>
-</p>
+[<img src=".github/assets/generated/contacto-correo.svg" width="188" alt="Correo: alberto.g.m.0214@gmail.com">](mailto:alberto.g.m.0214@gmail.com) [<img src=".github/assets/generated/contacto-linkedin.svg" width="188" alt="LinkedIn">](https://www.linkedin.com/in/alberto-garc%C3%ADa-mart%C3%ADn-916871341/) [<img src=".github/assets/generated/contacto-instagram.svg" width="188" alt="Instagram">](https://www.instagram.com/beeto.gm) [<img src=".github/assets/generated/contacto-web.svg" width="188" alt="Web">](https://albertogm.dev/)
+
+</div>
+<!-- perfil:contacto:fin -->

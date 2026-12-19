@@ -15,25 +15,29 @@ import sys
 import tempfile
 from pathlib import Path
 
-from generator import checks, content, readme
+from generator import assets, checks, content, readme
+from generator.sections import contacto, hero, sobre_mi
 
 PROFILE = Path(__file__).resolve().parent
 REPO = PROFILE.parent.parent
 README = REPO / "README.md"
 GENERATED = REPO / ".github" / "assets" / "generated"
-GENERATED_PREFIX = ".github/assets/generated/"
 DEFAULT_CONTENT = PROFILE / "content.toml"
 
 # (nombre del bloque, función). Cada función recibe (datos, carpeta_de_salida, provisionales)
-# y devuelve el Markdown del bloque. Las secciones se registran en la historia 1.
-SECTIONS: list = []
+# y devuelve el Markdown del bloque. El resto del README se edita a mano hasta que su historia lo sustituya.
+SECTIONS: list = [
+    (hero.NAME, hero.render),
+    (sobre_mi.NAME, sobre_mi.render),
+    (contacto.NAME, contacto.render),
+]
 
 EXIT_OK, EXIT_PROBLEMS, EXIT_CONFIG = 0, 1, 2
 
 
 def _resolver(out: Path):
     def resolve(src: str) -> Path | None:
-        if src.startswith(GENERATED_PREFIX):
+        if src.startswith(assets.GENERATED_PREFIX):
             return out / Path(src).name
         if src.startswith(("/", "\\")) or ".." in Path(src).parts:
             return None
@@ -53,7 +57,7 @@ def _stale(new_readme: str, out: Path) -> list[str]:
     return problems
 
 
-def build(content_path: Path, check_only: bool) -> int:
+def build(content_path: Path, check_only: bool, draft: bool = False) -> int:
     try:
         data = content.load(content_path)
     except content.ContentError as exc:
@@ -75,11 +79,15 @@ def build(content_path: Path, check_only: bool) -> int:
                 return EXIT_CONFIG
 
         errors = checks.run(new_readme, _resolver(out), placeholders)
-        if errors:
+        if errors and not draft:
             for error in errors:
                 print(f"✗ {error}")
             print(f"{len(errors)} problema(s). No se ha escrito nada.")
             return EXIT_PROBLEMS
+        if errors:
+            print(f"⚠ Borrador: se escribe aunque hay {len(errors)} problema(s) sin resolver:")
+            for error in errors:
+                print(f"  - {error}")
 
         if check_only:
             stale = _stale(new_readme, out)
@@ -103,9 +111,12 @@ def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="valida sin escribir nada")
+    parser.add_argument("--draft", action="store_true", help="escribe aunque falten ilustraciones o queden secciones antiguas")
     parser.add_argument("--content", type=Path, default=DEFAULT_CONTENT, help="archivo de contenido alternativo")
     args = parser.parse_args(argv)
-    return build(args.content, args.check)
+    if args.check and args.draft:
+        parser.error("--check y --draft no se pueden combinar")
+    return build(args.content, args.check, args.draft)
 
 
 if __name__ == "__main__":
