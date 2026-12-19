@@ -1,6 +1,7 @@
 """Validaciones de --check (T017): HTML, encabezados, imágenes, pesos y contraste."""
 
 from pathlib import Path
+from typing import Callable
 
 import pytest
 
@@ -121,3 +122,26 @@ def test_ilustracion_provisional_bloquea_el_resultado(assets):
 @pytest.mark.parametrize("texto,fondo", style.TEXT_PAIRS)
 def test_contraste_minimo_en_todas_las_combinaciones(texto, fondo):
     assert style.contrast(texto, fondo) >= style.MIN_CONTRAST
+
+
+def _pictures(tmp_path: Path, n: int, kb: int) -> tuple[str, "Callable"]:
+    """n secciones <picture> con variante ancha y estrecha de `kb` KB cada una."""
+    bloques = []
+    for i in range(n):
+        for variante in ("ancho", "estrecho"):
+            (tmp_path / f"s{i}-{variante}.svg").write_bytes(b"x" * (kb * 1024))
+        bloques.append(
+            f'<picture><source media="(max-width: 540px)" srcset=".github/assets/generated/s{i}-estrecho.svg">'
+            f'<img src=".github/assets/generated/s{i}-ancho.svg" alt="Sección {i}"></picture>'
+        )
+    return "# T\n\n" + "\n\n".join(bloques) + "\n", lambda s: tmp_path / Path(s).name
+
+
+def test_en_un_picture_solo_cuenta_la_variante_mas_pesada(tmp_path: Path):
+    md, resolve = _pictures(tmp_path, 4, 450)  # 4 × 450 KB = 1,8 MB por visita (3,6 MB sumando ambas variantes)
+    assert checks.run(md, resolve) == []
+
+
+def test_varios_picture_pesados_superan_el_limite_de_visita(tmp_path: Path):
+    md, resolve = _pictures(tmp_path, 5, 450)  # 5 × 450 KB = 2,2 MB por visita
+    assert any("2 MB" in e for e in checks.run(md, resolve))

@@ -38,40 +38,28 @@ Junior Backend Developer en Insurea Technologies · Salamanca, España · [Web](
 </details>
 <!-- perfil:sobre-mi:fin -->
 
-## 🛠️ Stack y forma de trabajo
+<!-- perfil:stack:inicio -->
+## 🧩 Stack tecnológico
 
-<p align="center">
-  <b>🐍 Backend</b><br/>
-  <img src="https://img.shields.io/badge/Python-FF9F80?style=for-the-badge&logo=python&logoColor=5C3A2A" alt="Python"/>
-  <img src="https://img.shields.io/badge/FastAPI-FF9F80?style=for-the-badge&logo=fastapi&logoColor=5C3A2A" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/Node.js-FF9F80?style=for-the-badge&logo=nodedotjs&logoColor=5C3A2A" alt="Node.js"/>
-  <img src="https://img.shields.io/badge/JavaScript-FF9F80?style=for-the-badge&logo=javascript&logoColor=5C3A2A" alt="JavaScript"/>
-</p>
+<div align="center">
 
-<p align="center">
-  <b>🍃 Bases de datos</b><br/>
-  <img src="https://img.shields.io/badge/MongoDB-FFB48F?style=for-the-badge&logo=mongodb&logoColor=5C3A2A" alt="MongoDB"/>
-</p>
+<picture>
+  <source media="(max-width: 540px), (min-width: 768px) and (max-width: 1100px)" srcset=".github/assets/generated/stack-estrecho.svg">
+  <img src=".github/assets/generated/stack-ancho.svg" width="100%" alt="Tecnologías por área. Backend: Python (FastAPI, Flask), Node.js, JavaScript, TypeScript, C#, C++, Linux. Bases de datos: MongoDB, PostgreSQL, Redis. Herramientas: Docker, Git, GitHub, Postman, VS Code, Jira. Metodología: Scrum, Kanban, Agile.">
+</picture>
 
-<p align="center">
-  <b>🧰 Herramientas</b><br/>
-  <img src="https://img.shields.io/badge/Git-FFD1A9?style=for-the-badge&logo=git&logoColor=5C3A2A" alt="Git"/>
-  <img src="https://img.shields.io/badge/GitHub-FFD1A9?style=for-the-badge&logo=github&logoColor=5C3A2A" alt="GitHub"/>
-  <img src="https://img.shields.io/badge/Docker-FFD1A9?style=for-the-badge&logo=docker&logoColor=5C3A2A" alt="Docker"/>
-  <img src="https://img.shields.io/badge/Postman-FFD1A9?style=for-the-badge&logo=postman&logoColor=5C3A2A" alt="Postman"/>
-  <img src="https://img.shields.io/badge/VS_Code-FFD1A9?style=for-the-badge&logo=visualstudiocode&logoColor=5C3A2A" alt="VS Code"/>
-  <img src="https://img.shields.io/badge/Jira-FFD1A9?style=for-the-badge&logo=jira&logoColor=5C3A2A" alt="Jira"/>
-</p>
+</div>
 
-<p align="center">
-  <b>🤝 Metodología</b><br/>
-  <img src="https://img.shields.io/badge/Scrum-FFE3CC?style=for-the-badge&logo=scrumalliance&logoColor=5C3A2A&labelColor=FFE3CC&color=FFE3CC" alt="Scrum"/>
-  <img src="https://img.shields.io/badge/Kanban-FFE3CC?style=for-the-badge&logo=trello&logoColor=5C3A2A&labelColor=FFE3CC&color=FFE3CC" alt="Kanban"/>
-</p>
+<details>
+<summary>Ver esta sección en texto</summary>
 
-<p align="center">
-  <sub>También he trabajado con C, C++ y Java durante la carrera.</sub>
-</p>
+- **Backend**: Python (FastAPI, Flask), Node.js, JavaScript, TypeScript, C#, C++, Linux
+- **Bases de datos**: MongoDB, PostgreSQL, Redis
+- **Herramientas**: Docker, Git, GitHub, Postman, VS Code, Jira
+- **Metodología**: Scrum, Kanban, Agile
+
+</details>
+<!-- perfil:stack:fin -->
 
 ## 📊 Estadísticas de GitHub
 
@@ -94,18 +82,6 @@ Junior Backend Developer en Insurea Technologies · Salamanca, España · [Web](
   <img src="https://github-profile-trophy.vercel.app/?username=albergm02&theme=flat&no-frame=true&no-bg=true&margin-w=12&row=1&column=7" alt="Trofeos de GitHub"/>
 </p>
 
-### 📌 Proyectos destacados
-
-<p align="center">
-  <a href="https://github.com/albergm02/Formula1_Fantasy"><img src="https://github-readme-stats.vercel.app/api/pin/?username=albergm02&repo=Formula1_Fantasy&title_color=E07A5F&text_color=5C3A2A&icon_color=FF9F80&bg_color=FFF3E6&border_color=FFD1A9&border_radius=16" alt="Formula1_Fantasy"/></a>
-  <a href="https://github.com/albergm02/FastAPI-build-production-grade"><img src="https://github-readme-stats.vercel.app/api/pin/?username=albergm02&repo=FastAPI-build-production-grade&title_color=E07A5F&text_color=5C3A2A&icon_color=FF9F80&bg_color=FFF3E6&border_color=FFD1A9&border_radius=16" alt="FastAPI-build-production-grade"/></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/albergm02/SQLPlus-MongoDB"><img src="https://github-readme-stats.vercel.app/api/pin/?username=albergm02&repo=SQLPlus-MongoDB&title_color=E07A5F&text_color=5C3A2A&icon_color=FF9F80&bg_color=FFF3E6&border_color=FFD1A9&border_radius=16" alt="SQLPlus-MongoDB"/></a>
-  <a href="https://github.com/albergm02/ThePerchRoute"><img src="https://github-readme-stats.vercel.app/api/pin/?username=albergm02&repo=ThePerchRoute&title_color=E07A5F&text_color=5C3A2A&icon_color=FF9F80&bg_color=FFF3E6&border_color=FFD1A9&border_radius=16" alt="ThePerchRoute"/></a>
-</p>
-
 ## 🐍 Mi calendario de contribuciones
 
 <p align="center">
@@ -114,6 +90,20 @@ Junior Backend Developer en Insurea Technologies · Salamanca, España · [Web](
     <img alt="Snake de contribuciones" src="https://raw.githubusercontent.com/albergm02/albergm02/output/github-snake.svg" width="100%"/>
   </picture>
 </p>
+
+<!-- perfil:proyectos:inicio -->
+## 🚀 Proyectos destacados
+
+<div align="center">
+
+[<img src=".github/assets/generated/proyecto-formula1-fantasy.svg" width="410" alt="Formula1_Fantasy: Juego fantasy de Fórmula 1 con ligas privadas y datos reales. Trabajo de Fin de Grado.">](https://github.com/albergm02/Formula1_Fantasy)
+[<img src=".github/assets/generated/proyecto-fastapi-build-production-grade.svg" width="410" alt="FastAPI-build-production-grade: Repositorio de aprendizaje de FastAPI con proyectos de IA generativa y de agentes.">](https://github.com/albergm02/FastAPI-build-production-grade)
+
+[<img src=".github/assets/generated/proyecto-sqlplus-mongodb.svg" width="410" alt="SQLPlus-MongoDB: El mismo modelo de datos en Oracle y MongoDB, para comparar SQL y NoSQL.">](https://github.com/albergm02/SQLPlus-MongoDB)
+[<img src=".github/assets/generated/proyecto-theperchroute.svg" width="410" alt="ThePerchRoute: Problemas clásicos de concurrencia resueltos en C++, como los filósofos comensales.">](https://github.com/albergm02/ThePerchRoute)
+
+</div>
+<!-- perfil:proyectos:fin -->
 
 <!-- perfil:contacto:inicio -->
 ## 📬 Contacto

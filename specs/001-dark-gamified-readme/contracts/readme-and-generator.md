@@ -44,7 +44,7 @@ quede fuera es de edición libre.
 | Proyecto | Descripción |
 |---|---|
 | Formula1_Fantasy | Juego fantasy de Fórmula 1 con ligas privadas y datos reales. Trabajo de Fin de Grado. |
-| FastAPI-build-production-grade | Repositorio de aprendizaje con ejercicios de APIs en FastAPI. |
+| FastAPI-build-production-grade | Repositorio de aprendizaje de FastAPI con proyectos de IA generativa y de agentes. |
 | SQLPlus-MongoDB | El mismo modelo de datos en Oracle y MongoDB, para comparar SQL y NoSQL. |
 | ThePerchRoute | Problemas clásicos de concurrencia resueltos en C++, como los filósofos comensales. |
 

@@ -100,14 +100,14 @@ solo el stack, y llega a un repositorio con un clic desde su tarjeta.
 
 ### Implementation for User Story 2
 
-- [ ] T029 [P] [US2] Copiar a `.github/assets/logos/` los logos de Devicon de las tecnologías de FR-010, con la versión clara de GitHub, y su licencia
-- [ ] T030 [P] [US2] Dibujar `.github/assets/logos/scrum.svg`, `.github/assets/logos/kanban.svg` y `.github/assets/logos/agile.svg` en naranja y dorado, según `research.md` §9
-- [ ] T031 [US2] Añadir a `.github/profile/generator/content.py` los grupos, según `data-model.md` `Grupo y tecnología.grupos.titulo`, `Grupo y tecnología.tecnologias.nombre` y `Grupo y tecnología.tecnologias.logo`, y los proyectos, según `data-model.md` `Proyecto destacado.nombre`, `Proyecto destacado.descripcion` y `Proyecto destacado.url`
-- [ ] T032 [US2] Añadir a `.github/profile/content.toml` las 19 tecnologías de FR-010 y los cuatro proyectos con los textos de `contracts/readme-and-generator.md`
-- [ ] T033 [P] [US2] Implementar el stack en `.github/profile/generator/sections/stack.py`, con salto de fila automático de las baldosas y sin indicadores de nivel (FR-010, FR-012 y FR-013)
-- [ ] T034 [P] [US2] Implementar las tarjetas de proyecto en `.github/profile/generator/sections/proyectos.py` (FR-031)
-- [ ] T035 [US2] Sustituir en `README.md` las secciones de stack y proyectos por los bloques del contrato, con los proyectos después de las estadísticas (FR-022)
-- [ ] T036 [US2] Registrar ambas secciones en `.github/profile/build.py`, generar las imágenes y comprobar que las cuatro URL de proyectos responden
+- [X] T029 [P] [US2] Copiar a `.github/assets/logos/` los logos de Devicon de las tecnologías de FR-010, con la versión clara de GitHub, y su licencia
+- [X] T030 [P] [US2] Dibujar `.github/assets/logos/scrum.svg`, `.github/assets/logos/kanban.svg` y `.github/assets/logos/agile.svg` en naranja y dorado, según `research.md` §9
+- [X] T031 [US2] Añadir a `.github/profile/generator/content.py` los grupos, según `data-model.md` `Grupo y tecnología.grupos.titulo`, `Grupo y tecnología.tecnologias.nombre` y `Grupo y tecnología.tecnologias.logo`, y los proyectos, según `data-model.md` `Proyecto destacado.nombre`, `Proyecto destacado.descripcion` y `Proyecto destacado.url`
+- [X] T032 [US2] Añadir a `.github/profile/content.toml` las 19 tecnologías de FR-010 y los cuatro proyectos con los textos de `contracts/readme-and-generator.md`
+- [X] T033 [P] [US2] Implementar el stack en `.github/profile/generator/sections/stack.py`, con salto de fila automático de las baldosas y sin indicadores de nivel (FR-010, FR-012 y FR-013)
+- [X] T034 [P] [US2] Implementar las tarjetas de proyecto en `.github/profile/generator/sections/proyectos.py` (FR-031)
+- [X] T035 [US2] Sustituir en `README.md` las secciones de stack y proyectos por los bloques del contrato, con los proyectos después de las estadísticas (FR-022)
+- [X] T036 [US2] Registrar ambas secciones en `.github/profile/build.py`, generar las imágenes y comprobar que las cuatro URL de proyectos responden
 
 **Checkpoint**: historias 1 y 2 completas
 

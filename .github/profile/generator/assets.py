@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import unicodedata
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -34,6 +35,11 @@ ILLUSTRATIONS = {
     "icono-backend": (160, 160, 12),
     "icono-comunidad": (160, 160, 12),
 }
+
+
+def slug(value: str) -> str:
+    plain = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode()
+    return "".join(ch if ch.isalnum() else "-" for ch in plain.lower()).strip("-")
 
 
 def emoji_path(char: str) -> Path:

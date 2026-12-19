@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from generator import checks, content, style
-from generator.sections import contacto, hero, sobre_mi
+from generator.sections import contacto, hero, proyectos, sobre_mi, stack
 
 CONTENT = Path(__file__).resolve().parents[1] / "content.toml"
 
@@ -53,7 +53,7 @@ def test_las_ilustraciones_que_faltan_se_registran_como_provisionales(data, tmp_
 
 
 def test_los_bloques_generados_cumplen_las_validaciones(data, tmp_path):
-    bloques = "\n\n".join(_render(m, data, tmp_path)[0] for m in (hero, sobre_mi, contacto))
+    bloques = "\n\n".join(_render(m, data, tmp_path)[0] for m in (hero, sobre_mi, stack, proyectos, contacto))
     errores = checks.run(
         bloques,
         lambda src: tmp_path / Path(src).name,
@@ -63,14 +63,14 @@ def test_los_bloques_generados_cumplen_las_validaciones(data, tmp_path):
 
 
 def test_ningun_svg_supera_el_peso_maximo(data, tmp_path):
-    for m in (hero, sobre_mi, contacto):
+    for m in (hero, sobre_mi, stack, proyectos, contacto):
         _render(m, data, tmp_path)
     for f in tmp_path.glob("*.svg"):
         assert f.stat().st_size < style.MAX_IMAGE_BYTES, f.name
 
 
 def test_los_svg_no_cargan_nada_externo(data, tmp_path):
-    for m in (hero, sobre_mi, contacto):
+    for m in (hero, sobre_mi, stack, proyectos, contacto):
         _render(m, data, tmp_path)
     for f in tmp_path.glob("*.svg"):
         texto = f.read_text(encoding="utf-8")
@@ -82,3 +82,40 @@ def test_un_texto_demasiado_largo_falla_en_lugar_de_cortarse(data, tmp_path):
     roto = {**data, "tarjetas": [dict(data["tarjetas"][0], descripcion="palabra " * 40), *data["tarjetas"][1:]]}
     with pytest.raises(ValueError, match="líneas"):
         sobre_mi.render(roto, tmp_path, [])
+
+
+def test_stack_agrupa_las_19_tecnologias_en_cuatro_bloques_con_texto(data, tmp_path):
+    block, _ = _render(stack, data, tmp_path)
+    nombres = [t["nombre"] for g in data["grupos"] for t in g["tecnologias"]]
+    assert len(nombres) == 19 and len(set(nombres)) == 19
+    for g in data["grupos"]:
+        assert f"- **{g['titulo']}**:" in block
+    assert all(n in block for n in nombres)
+    assert (tmp_path / "stack-ancho.svg").exists() and (tmp_path / "stack-estrecho.svg").exists()
+
+
+def test_stack_no_muestra_niveles(data, tmp_path):
+    block, _ = _render(stack, data, tmp_path)
+    texto = block.split("<details>")[1]  # el "100%" del ancho de la imagen no cuenta
+    assert "%" not in texto and "nivel" not in block.lower()
+
+
+def test_content_rechaza_un_campo_de_nivel_en_una_tecnologia(data):
+    roto = {**data, "grupos": [dict(g) for g in data["grupos"]]}
+    roto["grupos"][0] = {**roto["grupos"][0], "tecnologias": [{**roto["grupos"][0]["tecnologias"][0], "nivel": 80}]}
+    with pytest.raises(content.ContentError, match="nivel"):
+        content.validate(roto)
+
+
+def test_proyectos_enlazan_a_cada_repositorio_con_su_descripcion(data, tmp_path):
+    block, _ = _render(proyectos, data, tmp_path)
+    assert len(list(tmp_path.glob("proyecto-*.svg"))) == 4
+    for p in data["proyectos"]:
+        assert f"]({p['url']})" in block and p["descripcion"] in block
+    assert block.startswith("## 🚀 Proyectos destacados")
+
+
+def test_content_exige_que_la_url_sea_la_del_repositorio(data):
+    roto = {**data, "proyectos": [{**data["proyectos"][0], "url": "https://example.com/x"}]}
+    with pytest.raises(content.ContentError, match="url debe ser"):
+        content.validate(roto)

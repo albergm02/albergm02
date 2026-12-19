@@ -25,6 +25,7 @@ FORBIDDEN_ATTR = re.compile(r"\s(?:style|class)\s*=|\son[a-z]+\s*=", re.I)
 IMG = re.compile(r"<img\b([^>]*)>", re.I)
 SOURCE = re.compile(r"<source\b([^>]*)>", re.I)
 MD_IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)")
+PICTURE = re.compile(r"<picture\b.*?</picture>", re.S | re.I)
 HEADING = re.compile(r"^(#{1,6})\s+\S", re.M)
 ATTR = re.compile(r"""([A-Za-z_:][-\w:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 
@@ -100,9 +101,26 @@ def _image_refs(body: str) -> tuple[list[tuple[str | None, str | None]], list[st
     return with_alt, sources
 
 
+def _visit_bytes(body: str, resolve: Resolver) -> int:
+    """Peso que descarga una visita: de cada <picture> solo cuenta la variante más pesada."""
+
+    def size(src: str | None) -> int:
+        if not src or src.startswith(("http://", "https://")):
+            return 0
+        path = resolve(src)
+        return Path(path).stat().st_size if path and Path(path).exists() else 0
+
+    total = 0
+    for m in PICTURE.finditer(body):
+        with_alt, sources = _image_refs(m.group(0))
+        total += max([size(s) for s, _ in with_alt] + [size(s) for s in sources] + [0])
+    with_alt, sources = _image_refs(PICTURE.sub("", body))
+    total += sum(size(s) for s in {s for s, _ in with_alt} | set(sources))
+    return total
+
+
 def check_images(body: str, resolve: Resolver) -> list[str]:
     errors = []
-    sizes: dict[str, int] = {}
     with_alt, sources = _image_refs(body)
     for src, alt in with_alt:
         if alt is None:
@@ -123,10 +141,9 @@ def check_images(body: str, resolve: Resolver) -> list[str]:
             errors.append(f"No existe la imagen {src}")
             continue
         size = Path(path).stat().st_size
-        sizes[src] = size
         if size >= style.MAX_IMAGE_BYTES:
             errors.append(f"{src} pesa {size / 1024:.0f} KB; el máximo es de menos de 500 KB")
-    total = sum(sizes.values())
+    total = _visit_bytes(body, resolve)
     if total > style.MAX_VISIT_BYTES:
         errors.append(f"Las imágenes de una visita pesan {total / 1024 / 1024:.1f} MB; el máximo es 2 MB")
     return errors

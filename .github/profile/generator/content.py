@@ -16,6 +16,8 @@ PERFIL_REQUIRED = ("usuario", "web", "pildora") + PERFIL_TEXT_FIELDS
 PILDORA_BLOCKS = 3
 TARJETAS = 4
 CANALES = 4
+GRUPOS = ("Backend", "Bases de datos", "Herramientas", "Metodología")
+REPO_URL = "https://github.com/" + USUARIO + "/"
 
 
 class ContentError(ValueError):
@@ -66,6 +68,8 @@ def validate(data: dict) -> dict:
 
     validate_tarjetas(data)
     validate_contacto(data)
+    validate_grupos(data)
+    validate_proyectos(data)
     return data
 
 
@@ -102,3 +106,38 @@ def validate_contacto(data: dict) -> None:
             raise ContentError(f"contacto[{i}].url debe empezar por https:// o mailto:")
         if not (assets.LOGOS / c["logo"]).exists():
             raise ContentError(f"contacto[{i}].logo: no existe .github/assets/logos/{c['logo']}")
+
+
+def validate_grupos(data: dict) -> None:
+    """data-model.md, «Grupo y tecnología»: los cuatro grupos, nombres únicos y logo existente. Sin campo de nivel."""
+    grupos = data.get("grupos")
+    if not isinstance(grupos, list) or tuple(g.get("titulo") for g in grupos if isinstance(g, dict)) != GRUPOS:
+        raise ContentError("[[grupos]] debe tener, en este orden, los títulos: " + ", ".join(GRUPOS))
+    vistos: set[str] = set()
+    for g in grupos:
+        techs = g.get("tecnologias")
+        if not isinstance(techs, list) or not techs:
+            raise ContentError(f"grupos «{g['titulo']}»: necesita al menos una tecnología")
+        for t in techs:
+            if not isinstance(t, dict) or not (_is_text(t.get("nombre")) and _is_text(t.get("logo"))):
+                raise ContentError(f"grupos «{g['titulo']}»: cada tecnología necesita nombre y logo")
+            if set(t) - {"nombre", "logo"}:
+                raise ContentError(f"«{t['nombre']}»: solo se admiten nombre y logo (no se muestran niveles)")
+            if t["nombre"] in vistos:
+                raise ContentError(f"Tecnología repetida: {t['nombre']}")
+            vistos.add(t["nombre"])
+            if not (assets.LOGOS / t["logo"]).exists():
+                raise ContentError(f"«{t['nombre']}»: no existe .github/assets/logos/{t['logo']}")
+
+
+def validate_proyectos(data: dict) -> None:
+    """data-model.md, «Proyecto destacado»: nombre igual que el repositorio, descripción y URL del repo."""
+    proyectos = data.get("proyectos")
+    if not isinstance(proyectos, list) or not proyectos:
+        raise ContentError("Debe haber al menos un proyecto en [[proyectos]]")
+    for i, p in enumerate(proyectos, start=1):
+        for campo in ("nombre", "descripcion", "url"):
+            if not isinstance(p, dict) or not _is_text(p.get(campo)):
+                raise ContentError(f"proyectos[{i}].{campo} debe ser texto no vacío")
+        if p["url"] != REPO_URL + p["nombre"]:
+            raise ContentError(f"proyectos[{i}].url debe ser {REPO_URL}{p['nombre']}")

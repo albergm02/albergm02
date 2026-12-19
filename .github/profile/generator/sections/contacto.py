@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import unicodedata
 from pathlib import Path
 
 from .. import assets, readme, style, text
@@ -11,11 +10,6 @@ from ..svg import Canvas
 NAME = "contacto"
 BTN_W, BTN_H = 188, 44
 PAD, ICON, GAP = 14, 22, 10
-
-
-def _slug(value: str) -> str:
-    plain = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode()
-    return "".join(ch if ch.isalnum() else "-" for ch in plain.lower()).strip("-")
 
 
 def _alt(canal: dict) -> str:
@@ -37,7 +31,7 @@ def _button(canal: dict) -> Canvas:
 def render(data: dict, out: Path, placeholders: list[str]) -> str:
     botones = []
     for canal in data["contacto"]:
-        filename = f"contacto-{_slug(canal['nombre'])}.svg"
+        filename = f"contacto-{assets.slug(canal['nombre'])}.svg"
         placeholders += _button(canal).save(out / filename)
         botones.append(readme.card_link(f"{assets.GENERATED_PREFIX}{filename}", canal["url"], _alt(canal), BTN_W))
     return (

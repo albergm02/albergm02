@@ -16,7 +16,7 @@ import tempfile
 from pathlib import Path
 
 from generator import assets, checks, content, readme
-from generator.sections import contacto, hero, sobre_mi
+from generator.sections import contacto, hero, proyectos, sobre_mi, stack
 
 PROFILE = Path(__file__).resolve().parent
 REPO = PROFILE.parent.parent
@@ -29,6 +29,8 @@ DEFAULT_CONTENT = PROFILE / "content.toml"
 SECTIONS: list = [
     (hero.NAME, hero.render),
     (sobre_mi.NAME, sobre_mi.render),
+    (stack.NAME, stack.render),
+    (proyectos.NAME, proyectos.render),
     (contacto.NAME, contacto.render),
 ]
 
