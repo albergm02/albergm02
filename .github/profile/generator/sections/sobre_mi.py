@@ -54,7 +54,9 @@ def _wide(data: dict) -> Canvas:
         x = (i % 2) * (card_w + GRID_GAP)
         y = (i // 2) * (CARD_H_WIDE + GRID_GAP)
         _card(c, x, y, card_w, t, icon=56, title=15, desc=style.MIN_TEXT_PX, max_lines=2, line_h=18, h=CARD_H_WIDE)
-    c.image(assets.illustration_path("escena-desarrollador"), w - SCENE_W, (h - SCENE_W) / 2, SCENE_W, SCENE_W)
+    top = (h - SCENE_W) / 2
+    c.rect(w - SCENE_W, top, SCENE_W, SCENE_W, style.BG, radius=style.CARD_RADIUS)
+    c.image(assets.illustration_path("escena-desarrollador"), w - SCENE_W, top, SCENE_W, SCENE_W, radius=style.CARD_RADIUS)
     return c
 
 
@@ -71,7 +73,8 @@ def _narrow(data: dict) -> Canvas:
     for t, ch in zip(data["tarjetas"], heights):
         _card(c, 0, y, w, t, icon=44, title=n + 1, desc=n, max_lines=4, line_h=18, h=ch)
         y += ch + GRID_GAP
-    c.image(assets.illustration_path("escena-desarrollador"), (w - scene) / 2, y, scene, scene)
+    c.rect((w - scene) / 2, y, scene, scene, style.BG, radius=style.CARD_RADIUS)
+    c.image(assets.illustration_path("escena-desarrollador"), (w - scene) / 2, y, scene, scene, radius=style.CARD_RADIUS)
     return c
 
 

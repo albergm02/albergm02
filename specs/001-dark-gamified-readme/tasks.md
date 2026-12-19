@@ -75,7 +75,7 @@ obtiene la misma información.
 
 ### Implementation for User Story 1
 
-- [ ] T018 [P] [US1] (Alberto) Generar las siete ilustraciones con los prompts de `contracts/illustrations.md`, comprobar sus criterios de aceptación y dejar los originales en `.github/profile/originals/`
+- [X] T018 [P] [US1] (Alberto) Generar las siete ilustraciones con los prompts de `contracts/illustrations.md`, comprobar sus criterios de aceptación y dejar los originales en `.github/profile/originals/`
 - [X] T019 [P] [US1] Copiar a `.github/assets/logos/` los emojis de Twemoji ✨ 📍 🚀 🎓 💼 ⚡ 🤝 y los logos de correo, LinkedIn, Instagram y web, y guardar las licencias en la misma carpeta
 - [X] T020 [P] [US1] Implementar `.github/profile/prepare_illustrations.py` para convertir los originales según `data-model.md` `Ilustración.Archivo` y `Ilustración.Medidas y peso`
 - [X] T021 [US1] Añadir a `.github/profile/generator/content.py` las tarjetas, según `data-model.md` `Tarjeta de presentación.titulo`, `Tarjeta de presentación.emoji`, `Tarjeta de presentación.descripcion` y `Tarjeta de presentación.icono`, y los canales, según `data-model.md` `Canal de contacto.nombre`, `Canal de contacto.url` y `Canal de contacto.logo`
@@ -85,7 +85,7 @@ obtiene la misma información.
 - [X] T025 [P] [US1] Implementar los botones de contacto en `.github/profile/generator/sections/contacto.py` (FR-032)
 - [X] T026 [US1] Sustituir en `README.md` el hero, «Sobre mí» y «Contacto» por los bloques del contrato, con el H1 y la línea de texto real, el enlace a albertogm.dev y la invitación a colaborar. Eliminar la animación de texto, los separadores, los badges de visitas y ubicación y el pie ondulado (FR-004, FR-005, FR-009, FR-019 y FR-020)
 - [X] T027 [US1] Registrar las tres secciones en `.github/profile/build.py`, generar las imágenes en `.github/assets/generated/` y corregir lo que no encaje a 846 y 360 px
-- [ ] T028 [US1] Ejecutar `prepare_illustrations.py`, regenerar con las ilustraciones de `.github/assets/illustrations/` y comprobar que el texto del banner se lee sobre ellas (depende de T018)
+- [X] T028 [US1] Ejecutar `prepare_illustrations.py`, regenerar con las ilustraciones de `.github/assets/illustrations/` y comprobar que el texto del banner se lee sobre ellas (depende de T018)
 
 **Checkpoint**: historia 1 completa. `--check` solo debe señalar las secciones antiguas pendientes
 

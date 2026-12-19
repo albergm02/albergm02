@@ -21,6 +21,8 @@ from generator import assets
 
 SUFFIXES = (".png", ".jpg", ".jpeg", ".webp")
 QUALITIES = range(90, 29, -5)
+# Recorte central extra (fracción que se conserva) para ilustraciones con mucho margen vacío.
+ZOOM = {"escena-desarrollador": 0.8}
 
 
 class IllustrationError(ValueError):
@@ -47,10 +49,17 @@ def _crop_to_ratio(img: Image.Image, width: int, height: int) -> Image.Image:
     return img.crop((0, top, img.width, top + new_h))
 
 
-def convert(original: Path, width: int, height: int, max_kb: int) -> bytes:
-    """Devuelve el WebP recortado al centro, a la medida pedida y con el mayor calidad posible bajo `max_kb`."""
+def convert(original: Path, width: int, height: int, max_kb: int, zoom: float = 1.0) -> bytes:
+    """Devuelve el WebP recortado al centro, a la medida pedida y con la mayor calidad posible bajo `max_kb`.
+
+    `zoom` < 1 conserva solo esa fracción central de la imagen, para acercar un motivo con márgenes vacíos.
+    """
     with Image.open(original) as img:
-        img = _crop_to_ratio(img.convert("RGB"), width, height).resize((width, height), Image.LANCZOS)
+        img = _crop_to_ratio(img.convert("RGB"), width, height)
+        if zoom < 1:
+            margin_x, margin_y = round(img.width * (1 - zoom) / 2), round(img.height * (1 - zoom) / 2)
+            img = img.crop((margin_x, margin_y, img.width - margin_x, img.height - margin_y))
+        img = img.resize((width, height), Image.LANCZOS)
     for quality in QUALITIES:
         buf = io.BytesIO()
         img.save(buf, "WEBP", quality=quality, method=6)
@@ -76,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
             missing.append(name)
             continue
         try:
-            data = convert(original, w, h, max_kb)
+            data = convert(original, w, h, max_kb, ZOOM.get(name, 1.0))
         except (IllustrationError, OSError) as exc:
             failed.append(name)
             print(f"✗ {name}: {exc}")

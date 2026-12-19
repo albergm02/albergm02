@@ -48,3 +48,18 @@ def test_busca_el_original_por_nombre_y_extension(tmp_path):
     (tmp_path / "icono-backend.jpg").write_bytes(b"x")
     assert prep.find_original("icono-backend", tmp_path).name == "icono-backend.jpg"
     assert prep.find_original("icono-formacion", tmp_path) is None
+
+
+def test_el_zoom_acerca_el_motivo_central(tmp_path):
+    img = Image.new("RGB", (400, 400), (0, 0, 0))
+    for x in range(150, 250):  # motivo claro en el centro
+        for y in range(150, 250):
+            img.putpixel((x, y), (255, 255, 255))
+    original = tmp_path / "x.png"
+    img.save(original)
+
+    def blanco(data):
+        out = Image.open(io.BytesIO(data)).convert("L")
+        return sum(1 for p in out.getdata() if p > 200) / (out.width * out.height)
+
+    assert blanco(prep.convert(original, 160, 160, 12, zoom=0.5)) > 2 * blanco(prep.convert(original, 160, 160, 12))
