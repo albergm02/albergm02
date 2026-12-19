@@ -20,7 +20,7 @@
 | Comprobado el | 2026-12-19 |
 | Qué dicen las páginas oficiales | Google no reclama la propiedad del contenido generado y remite a sus [Términos del Servicio](https://policies.google.com/terms). **No distinguen entre planes** ni hablan de publicar en un perfil personal |
 | Marcas de agua | Todos los resultados llevan una marca invisible (SynthID). La marca visible es opcional y las imágenes no la muestran |
-| Decisión de publicarlas | **Pendiente de confirmación expresa del propietario**, tras leer los Términos del Servicio |
+| Decisión de publicarlas | Confirmada por el propietario el 2026-12-19, sabiendo que las páginas oficiales de Flow no distinguen entre planes. No consta que se hayan leído los Términos del Servicio completos |
 
 Si los términos cambian o se dejan de permitir estos usos, basta con sustituir las imágenes siguiendo
 la guía de mantenimiento: ningún texto ni dato depende de ellas.
