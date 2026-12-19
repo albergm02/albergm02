@@ -156,3 +156,16 @@ def test_estadisticas_sin_actividad_ni_lenguajes_no_rompen_el_dibujo(data, tmp_p
 def test_las_estadisticas_no_usan_ninguna_categoria_subjetiva(data, tmp_path):
     block, _ = _render(estadisticas, data, tmp_path)
     assert "Intermediate" not in block and "Junior" not in block
+
+
+def test_el_resultado_no_depende_de_los_saltos_de_linea_de_los_logos(tmp_path):
+    """git en Windows entrega los SVG con CRLF; el SVG generado debe ser idéntico."""
+    from generator.svg import Canvas
+
+    lf, crlf = tmp_path / "lf.svg", tmp_path / "crlf.svg"
+    lf.write_bytes(b'<svg xmlns="http://www.w3.org/2000/svg">\n<path d="M0 0"/>\n</svg>\n')
+    crlf.write_bytes(lf.read_bytes().replace(b"\n", b"\r\n"))
+    a, b = Canvas(10, 10, "x"), Canvas(10, 10, "x")
+    a.image(lf, 0, 0, 10, 10)
+    b.image(crlf, 0, 0, 10, 10)
+    assert a.render() == b.render()

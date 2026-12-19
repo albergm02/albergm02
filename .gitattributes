@@ -1,0 +1,4 @@
+# Los SVG se guardan siempre con LF: el generador incrusta sus bytes en los SVG que publica.
+*.svg text eol=lf
+*.webp binary
+*.ttf binary
