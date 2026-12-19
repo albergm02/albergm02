@@ -147,8 +147,8 @@ minutos, siguiendo solo la guía.
 
 ### Implementation for User Story 4
 
-- [ ] T045 [P] [US4] Escribir la guía `.github/profile/README.md`: instalación, `git pull` previo, cómo cambiar textos, tecnologías, proyectos e ilustraciones, comandos, licencias y procedencia según `data-model.md` `Ilustración.Origen`
-- [ ] T046 [P] [US4] Crear `.github/profile/tests/test_maintenance.py`: al cambiar una tarjeta o añadir una tecnología solo cambian las imágenes y los bloques afectados, y las ilustraciones quedan intactas
+- [X] T045 [P] [US4] Escribir la guía `.github/profile/README.md`: instalación, `git pull` previo, cómo cambiar textos, tecnologías, proyectos e ilustraciones, comandos, licencias y procedencia según `data-model.md` `Ilustración.Origen`
+- [X] T046 [P] [US4] Crear `.github/profile/tests/test_maintenance.py`: al cambiar una tarjeta o añadir una tecnología solo cambian las imágenes y los bloques afectados, y las ilustraciones quedan intactas
 - [ ] T047 [US4] (Alberto) Seguir la sección 3 de `quickstart.md` solo con `.github/profile/README.md`, y corregir en la guía lo que no quede claro
 
 **Checkpoint**: las cuatro historias funcionan por separado
@@ -159,7 +159,7 @@ minutos, siguiendo solo la guía.
 
 **Purpose**: verificación del principio IX, publicación y limpieza
 
-- [ ] T048 Ejecutar la sección 1 de `quickstart.md` y anotar el peso de cada imagen y el total por visita en `specs/001-dark-gamified-readme/quickstart.md`
+- [X] T048 Ejecutar la sección 1 de `quickstart.md` y anotar el peso de cada imagen y el total por visita en `specs/001-dark-gamified-readme/quickstart.md`
 - [ ] T049 (Alberto) Completar la revisión visual de la sección 4 de `quickstart.md` en la rama subida: 3 anchos, 2 temas, enlaces, imágenes bloqueadas y comparación con la referencia
 - [ ] T050 (Alberto) Mostrar el README a cinco personas y anotar los resultados de SC-001 y SC-002 en `specs/001-dark-gamified-readme/quickstart.md`
 - [ ] T051 Corregir en `.github/profile/` lo detectado en T048 a T050 y repetir las comprobaciones afectadas

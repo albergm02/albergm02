@@ -24,6 +24,19 @@ pytest .github/profile/tests
 
 **Esperado**: los tres terminan sin errores, y `git status` no muestra cambios al repetir el primero.
 
+**Resultado verificado (2026-12-19)**: los tres terminan bien (84 pruebas pasan, 1 se omite porque ya existen las
+ilustraciones) y repetir el generador no cambia nada.
+
+| Imagen generada | Peso | | Imagen generada | Peso |
+|---|---|---|---|---|
+| `hero-ancho.svg` / `hero-estrecho.svg` | 218 KB | | `stack-ancho.svg` / `stack-estrecho.svg` | 139 KB |
+| `sobre-mi-ancho.svg` | 255 KB | | `estadisticas-ancho.svg` / `-estrecho.svg` | 154 KB |
+| `sobre-mi-estrecho.svg` | 256 KB | | `proyecto-*.svg` (4) | 41 a 49 KB |
+| `contacto-*.svg` (4) | 3 a 7 KB | | **Total por visita** | **964 KB de 2.048 KB** |
+
+La imagen más pesada es `sobre-mi-estrecho.svg` (256 KB), menos de la mitad del límite de 500 KB. El total
+cuenta de cada `<picture>` solo la variante más pesada, porque una visita descarga una.
+
 ## 2. Estadísticas reales (historia 3)
 
 ```powershell
