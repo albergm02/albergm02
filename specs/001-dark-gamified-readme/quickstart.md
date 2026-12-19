@@ -108,3 +108,19 @@ gh run watch
 
 **Si algo se ve roto**: `git revert` de la fusión devuelve el README anterior. Por eso la rama `output`
 y los assets antiguos no se borran hasta completar esta comprobación.
+
+**Resultado verificado (2026-12-19)**:
+
+| Comprobación | Resultado |
+|---|---|
+| Ejecución del workflow tras la fusión (`push` a `main`) | Termina bien en 26 s: pruebas, consulta, generación y validación |
+| Commit automático | Uno solo, firmado por `github-actions[bot]`, con las cifras nuevas |
+| Cifras del workflow frente a las locales | Difieren solo por la actividad del propio día (+11 commits, +1 PR): las reglas coinciden |
+| Perfil publicado, escritorio, tema oscuro | Las seis secciones se ven con la barra lateral real |
+| Perfil publicado, 500 px | Variante estrecha, sin texto cortado ni scroll horizontal |
+| Pendiente de revisión manual (T049) | Modo claro, tableta, móvil real a 360 px y enlaces |
+
+**Limpieza (T053)**: tras confirmar que nada los usa, se eliminaron la carpeta `assets/` (banner, ilustración y
+separador del diseño anterior) y la rama `output` (último commit `310db62`, con la serpiente de
+contribuciones). Para recuperar la rama: `git push origin 310db62:refs/heads/output`, mientras GitHub conserve
+ese commit; los archivos de `assets/` siguen en el historial anterior a `e750c69`.
