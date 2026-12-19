@@ -68,7 +68,7 @@ Junior Backend Developer en Insurea Technologies · Salamanca, España · [Web](
 
 <picture>
   <source media="(max-width: 540px), (min-width: 768px) and (max-width: 1100px)" srcset=".github/assets/generated/estadisticas-estrecho.svg">
-  <img src=".github/assets/generated/estadisticas-ancho.svg" width="100%" alt="Estadísticas públicas de GitHub actualizadas el 19/12/2026. Nivel 6 (388 puntos): 382 commits, 6 pull requests y 10 repos con contribuciones. Lenguajes en mis repos públicos: C# 21 %, TypeScript 19 %, JavaScript 18 %, ASP.NET 15 %, Vue 11 %, Otros 16 %. Activity Board: 286 contribuciones en el último año.">
+  <img src=".github/assets/generated/estadisticas-ancho.svg" width="100%" alt="Estadísticas públicas de GitHub actualizadas el 19/12/2026. Nivel 6 (400 puntos): 393 commits, 7 pull requests y 10 repos con contribuciones. Lenguajes en mis repos públicos: C# 21 %, TypeScript 19 %, JavaScript 18 %, ASP.NET 15 %, Vue 11 %, Otros 16 %. Activity Board: 298 contribuciones en el último año.">
 </picture>
 
 </div>
@@ -78,10 +78,10 @@ Datos públicos de mi cuenta, actualizados el 19/12/2026.
 <details>
 <summary>Ver esta sección en texto y cómo se calcula el nivel</summary>
 
-- **Nivel 6**: 388 puntos de 490 para el nivel 7.
-- **Commits**: 382. **Pull requests**: 6. **Repos con contribuciones**: 10.
+- **Nivel 6**: 400 puntos de 490 para el nivel 7.
+- **Commits**: 393. **Pull requests**: 7. **Repos con contribuciones**: 10.
 - **Lenguajes en mis repos públicos**: C# 21 %, TypeScript 19 %, JavaScript 18 %, ASP.NET 15 %, Vue 11 %, Otros 16 %.
-- **Contribuciones en el último año**: 286.
+- **Contribuciones en el último año**: 298.
 
 Solo cuenta actividad pública de GitHub. Los puntos son `commits + pull requests`. El nivel es la parte entera de `√(puntos / 10)`, así que el nivel N empieza en `10·N²` puntos. El anillo muestra el avance hacia el siguiente nivel.
 
