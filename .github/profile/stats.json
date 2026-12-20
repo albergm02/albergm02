@@ -1,6 +1,6 @@
 {
-  "commits": 393,
-  "prs": 7,
+  "commits": 395,
+  "prs": 9,
   "repos_contribuidos": 10,
   "lenguajes": [
     {
@@ -471,13 +471,17 @@
     ],
     [
       "2026-12-19",
-      12
+      16
+    ],
+    [
+      "2026-12-20",
+      0
     ]
   ],
-  "total_anual": 298,
-  "actualizado": "2026-12-19",
-  "experiencia": 400,
+  "total_anual": 302,
+  "actualizado": "2026-12-20",
+  "experiencia": 404,
   "nivel": 6,
-  "progreso": 0.3077,
+  "progreso": 0.3385,
   "siguiente_nivel": 490
 }
