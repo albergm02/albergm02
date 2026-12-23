@@ -68,12 +68,12 @@ Junior Backend Developer en Insurea Technologies · Salamanca, España · [Web](
 
 <picture>
   <source media="(max-width: 540px), (min-width: 768px) and (max-width: 1100px)" srcset=".github/assets/generated/estadisticas-estrecho.svg">
-  <img src=".github/assets/generated/estadisticas-ancho.svg" width="100%" alt="Estadísticas públicas de GitHub actualizadas el 22/12/2026. Nivel 6 (404 puntos): 395 commits, 9 pull requests y 10 repos con contribuciones. Lenguajes en mis repos públicos: C# 21 %, TypeScript 19 %, JavaScript 18 %, ASP.NET 15 %, Vue 11 %, Otros 16 %. Activity Board: 302 contribuciones en el último año.">
+  <img src=".github/assets/generated/estadisticas-ancho.svg" width="100%" alt="Estadísticas públicas de GitHub actualizadas el 23/12/2026. Nivel 6 (404 puntos): 395 commits, 9 pull requests y 10 repos con contribuciones. Lenguajes en mis repos públicos: C# 21 %, TypeScript 19 %, JavaScript 18 %, ASP.NET 15 %, Vue 11 %, Otros 16 %. Activity Board: 302 contribuciones en el último año.">
 </picture>
 
 </div>
 
-Datos públicos de mi cuenta, actualizados el 22/12/2026.
+Datos públicos de mi cuenta, actualizados el 23/12/2026.
 
 <details>
 <summary>Ver esta sección en texto y cómo se calcula el nivel</summary>

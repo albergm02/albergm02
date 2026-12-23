@@ -456,10 +456,14 @@
     [
       "2026-12-22",
       0
+    ],
+    [
+      "2026-12-23",
+      0
     ]
   ],
   "total_anual": 302,
-  "actualizado": "2026-12-22",
+  "actualizado": "2026-12-23",
   "experiencia": 404,
   "nivel": 6,
   "progreso": 0.3385,
