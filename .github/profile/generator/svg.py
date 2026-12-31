@@ -122,7 +122,12 @@ class Canvas:
         mime = MIME.get(p.suffix.lower())
         if mime is None:
             raise ValueError(f"Formato de imagen no soportado: {p.name}")
-        data = base64.b64encode(p.read_bytes()).decode("ascii")
+        raw = p.read_bytes()
+        if p.suffix.lower() == ".svg":
+            # git en Windows convierte los SVG a CRLF al hacer checkout: sin esto, el resultado
+            # dependería del sistema y --check daría falsos «desactualizado».
+            raw = raw.replace(b"\r\n", b"\n")
+        data = base64.b64encode(raw).decode("ascii")
         clip = ""
         if radius:
             cid = self._next_id("clip")
