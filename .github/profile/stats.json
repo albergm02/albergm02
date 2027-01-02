@@ -468,10 +468,14 @@
     [
       "2027-01-01",
       0
+    ],
+    [
+      "2027-01-02",
+      0
     ]
   ],
   "total_anual": 302,
-  "actualizado": "2027-01-01",
+  "actualizado": "2027-01-02",
   "experiencia": 404,
   "nivel": 6,
   "progreso": 0.3385,
